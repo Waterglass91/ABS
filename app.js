@@ -153,7 +153,6 @@ function route(){
   if (page === 'contact'){ needChips(); if (presetMsg && !$('#f-msg').value) $('#f-msg').value = presetMsg; }
   menu(false);
   reveals($(`.page[data-page="${page}"]`));
-  cardViewer(page === 'adhesion');
   solid();
 }
 addEventListener('hashchange', route);
@@ -167,59 +166,6 @@ const burger = $('.burger');
 function menu(open){ root.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', t(open ? 'n.close' : 'n.open')); document.body.style.overflow = open ? 'hidden' : ''; }
 burger.addEventListener('click', () => menu(!root.classList.contains('menu-open')));
 addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
-
-/* ---------- Carte de membre en 3D (page Adhésion) ---------- */
-let viewer = null;
-function cardViewer(on){
-  if (!on){ if (viewer) viewer.pause(); return; }
-  if (viewer){ viewer.play(); return; }
-  if (!window.THREE || typeof buildCard !== 'function'){ setTimeout(() => current === 'adhesion' && cardViewer(true), 400); return; }
-  viewer = makeViewer($('#card-stage'));
-}
-function makeViewer(stage){
-  const fallback = () => { stage.innerHTML = '<div class="fallback"><img src="img/carte.webp" alt=""></div>'; return {play(){}, pause(){}}; };
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch(e){ return fallback(); }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.physicallyCorrectLights = true;
-  stage.appendChild(renderer.domElement);
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
-  const env = new THREE.Scene();
-  env.add(new THREE.Mesh(new THREE.BoxGeometry(12,12,12), new THREE.MeshBasicMaterial({color:0x070605, side:THREE.BackSide})));
-  const panel = (w,h,x,y,z,col,k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k), side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
-  panel(5,2,-1,4.5,2,0xfff1dc,4.5); panel(.7,5,-5,.5,1.5,0xffd9a8,3.6); panel(.5,5,5,0,-1,0xe6ecf5,2.2); panel(4,1.4,0,-.5,5.5,0xfff0d8,2.2);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .02).texture; pm.dispose();
-  const sweep = new THREE.PointLight(0xffe6c0, 3.2, 4, 2); scene.add(sweep);
-  let card = null, rotY = -0.35, rotX = 0.08, tY = -0.35, tX = 0.08, drag = null, moved = 0, running = true, last = 0, idle = 0;
-  const logo = new Image(); logo.src = 'img/medal.webp';
-  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 40px Jost'), document.fonts.load('500 40px "Bodoni Moda"')]).catch(()=>{}) : Promise.resolve();
-  Promise.all([logo.decode ? logo.decode() : Promise.resolve(), fonts]).then(() => { buildCard(logo, renderer, 2048, g => { card = g; scene.add(card); }); }).catch(() => { renderer.dispose(); stage.innerHTML = ''; fallback(); });
-  function size(){
-    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); cam.aspect = w / h;
-    const fit = Math.max(0.5 / (2*Math.tan(14*Math.PI/180)), (CARD_W*1.18) / (2*Math.tan(14*Math.PI/180)*cam.aspect));
-    cam.position.set(0, 0, fit); cam.updateProjectionMatrix();
-  }
-  const ro = new ResizeObserver(size); ro.observe(stage); size();
-  stage.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, ty:tY, tx:tX}; moved = 0; stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.hypot(dx, dy));
-    tY = drag.ty + dx * 0.012 * (root.dir === 'rtl' ? 1 : 1); tX = Math.max(-0.6, Math.min(0.6, drag.tx + dy * 0.006)); idle = 0; });
-  const up = () => { if (drag && moved < 6) tY = Math.round((tY) / Math.PI) * Math.PI + Math.PI; drag = null; idle = 0; };
-  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-  stage.tabIndex = 0; stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tY += Math.PI; } });
-  function loop(ts){
-    if (!running) return;
-    const dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts; idle += dt;
-    if (!drag && !reduced && idle > 2.5) tY += dt * 0.25;
-    rotY += (tY - rotY) * 0.08; rotX += (tX - rotX) * 0.08;
-    if (card){ card.rotation.set(rotX, rotY, 0); card.position.y = reduced ? 0 : Math.sin(ts/1300) * 0.008; }
-    sweep.position.set(Math.cos(ts/1600) * 0.9, 0.4 + Math.sin(ts/2100) * 0.25, 0.8);
-    renderer.render(scene, cam);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  return { play(){ if (!running){ running = true; requestAnimationFrame(loop); } }, pause(){ running = false; } };
-}
 
 /* ---------- Rendu complet (au chargement et à chaque changement de langue) ---------- */
 function render(){ applyTexts(); clocks(); services(); composer(); needChips(); reveals(document); }

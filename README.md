@@ -8,10 +8,10 @@ Site vitrine en français, anglais et arabe, adapté aux téléphones, tablettes
 
 Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#services`, `#adhesion`, `#maison`, `#contact`).
 
-- **Intro** : la carte de membre ABS en 3D dans une cabine de jet privé, jouée à chaque ouverture (bouton « Entrer », ou passage automatique).
+- **Intro** : la carte de membre apparaît au centre, pivote légèrement puis zoome sur le médaillon ABS avant d'ouvrir le site. Jouée à chaque ouverture (bouton « Passer »).
 - **Accueil** : accroche, horloges Londres, Paris, New York, Dubaï, services, adhésion, partenaires réguliers.
 - **Services** : six services détaillés, module « Composez votre voyage », shopping, art et investissements.
-- **Adhésion** : carte en 3D, tarif unique de 4 999 £ par an, avantages, cercle familial direct.
+- **Adhésion** : carte de membre en haute définition, tarif unique de 4 999 £ par an, avantages, cercle familial direct.
 - **La maison** : manifeste, valeurs, fondateur, brochures 2025.
 - **Contact** : formulaire de premier contact (besoin, date et lieu, coordonnées), WhatsApp et téléphone.
 
@@ -19,11 +19,11 @@ Contact français sur la version française ; contact britannique sur les versio
 
 ## Fichiers
 
-- `index.html` : structure des pages et intro.
+- `index.html` : structure des pages et intro (CSS et script de l'intro intégrés).
 - `style.css` : mise en forme (titres en Bodoni Moda, texte en Jost).
 - `i18n.js` : tous les textes en trois langues.
-- `app.js` : navigation, langues, services, voyage, formulaire, carte 3D.
-- `card.js`, `intro.js` : carte de membre en 3D et intro (Three.js).
+- `app.js` : navigation, langues, services, voyage, formulaire.
+- `img/carte*.webp`, `img/intro-medaillon*.webp` : carte et médaillon en haute définition utilisés par l'intro.
 - `img/` : photos et éléments graphiques ; `documents/` : brochures PDF.
 
 ## Publication
