@@ -4,21 +4,32 @@ Site vitrine en français, anglais et arabe, adapté aux téléphones, tablettes
 
 **Site public : https://waterglass91.github.io/ABS/**
 
-## Contenu
+## Pages
 
-- Services de conciergerie et accompagnement personnel.
-- Transitions immersives entre les services sur ordinateur, tablette et téléphone, avec textes et navigation adaptés aux petits écrans. La préférence de réduction des animations est respectée.
-- Carte de membre interactive et adhésion annuelle à 4 999 £.
-- Contact français sur la version française ; contact britannique sur les versions anglaise et arabe.
-- Brochures originales françaises et anglaises de 2025, consultables et téléchargeables.
-- Visuel illustratif de protection rapprochée généré pour le site.
+Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#services`, `#adhesion`, `#maison`, `#contact`).
+
+- **Intro** : la carte de membre ABS en 3D dans une cabine de jet privé, jouée à chaque ouverture (bouton « Entrer », ou passage automatique).
+- **Accueil** : accroche, horloges Londres, Paris, New York, Dubaï, services, adhésion, partenaires réguliers.
+- **Services** : six services détaillés, module « Composez votre voyage », shopping, art et investissements.
+- **Adhésion** : carte en 3D, tarif unique de 4 999 £ par an, avantages, cercle familial direct.
+- **La maison** : manifeste, valeurs, fondateur, brochures 2025.
+- **Contact** : formulaire de premier contact (besoin, date et lieu, coordonnées), WhatsApp et téléphone.
+
+Contact français sur la version française ; contact britannique sur les versions anglaise et arabe.
+
+## Fichiers
+
+- `index.html` : structure des pages et intro.
+- `style.css` : mise en forme (titres en Bodoni Moda, texte en Jost).
+- `i18n.js` : tous les textes en trois langues.
+- `app.js` : navigation, langues, services, voyage, formulaire, carte 3D.
+- `card.js`, `intro.js` : carte de membre en 3D et intro (Three.js).
+- `img/` : photos et éléments graphiques ; `documents/` : brochures PDF.
 
 ## Publication
 
-GitHub Pages publie la racine de la branche `main`. Les mises à jour envoyées sur cette branche sont automatiquement mises en ligne.
-
-`index.html` contient le site. Garder le dossier `documents` au même niveau pour préserver l’accès aux brochures. Le fichier `.nojekyll` permet de servir les fichiers directement.
+GitHub Pages publie la racine de la branche `main`. Le fichier `.nojekyll` permet de servir les fichiers directement.
 
 ## Formulaire
 
-Le formulaire affiche actuellement une confirmation locale mais n’envoie pas encore de message. Il doit être relié à un service d’envoi pour recevoir les demandes. Les liens téléphoniques et les liens d’e-mail fonctionnent.
+Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie pas encore de message. Il doit être relié à un service d’envoi ou au back-office pour recevoir les demandes.
