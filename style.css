@@ -136,8 +136,8 @@ html[lang=ar] body{font-size:18px;line-height:1.9}
 .perks li{position:relative;padding:15px 0 15px 34px;border-bottom:1px solid var(--line2);color:var(--ink2);font-size:17px;line-height:1.55}
 [dir=rtl] .perks li{padding:15px 34px 15px 0}
 .perks li::before{content:"";position:absolute;inset-inline-start:2px;top:25px;width:14px;height:1px;background:var(--gold)}
-.cardpic{position:relative;aspect-ratio:3/2;display:grid;place-items:center}
-.cardpic img{width:100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.cardpic{position:relative;display:grid;place-items:center;padding:6% 0}
+.cardpic img{width:100%;height:auto;border-radius:3.2%/5%;box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(220,200,155,.18)}
 .cardpic::before{content:"";position:absolute;inset:10% 6%;background:radial-gradient(closest-side,rgba(220,200,155,.16),transparent);z-index:-1}
 
 /* ---------- Accueil : la maison ---------- */
