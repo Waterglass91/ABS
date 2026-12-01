@@ -11,7 +11,7 @@ Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#
 - **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le rideau se lève sur le site. Jouée à chaque ouverture.
 - **Accueil** : accroche, horloges Londres, Paris, New York, Dubaï, services, adhésion, partenaires réguliers.
 - **Services** : six services détaillés, module « Composez votre voyage », shopping, art et investissements.
-- **Adhésion** : carte de membre en haute définition, tarif unique de 4 999 £ par an, avantages, cercle familial direct.
+- **Adhésion** : carte de membre que l’on fait tourner (survol à la souris ou doigt sur téléphone, clic ou toucher pour la retourner), tarif unique de 4 999 £ par an, avantages, cercle familial direct.
 - **La maison** : manifeste, valeurs, fondateur, brochures 2025.
 - **Contact** : formulaire de premier contact (besoin, date et lieu, coordonnées), WhatsApp et téléphone.
 
