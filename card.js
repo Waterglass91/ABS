@@ -105,7 +105,7 @@ function buildFront(logo, W2){
     r = r*(1-g) + 236*g; gC = gC*(1-g) + 208*g; b = b*(1-g) + 152*g;
     r = r*(1-enamel) + 9*enamel; gC = gC*(1-enamel) + 9*enamel; b = b*(1-enamel) + 8*enamel;
     col[o]=r; col[o+1]=gC; col[o+2]=b; col[o+3]=255;
-    const rough = 0.3*(1-g) + 0.2*g; const roughE = rough*(1-enamel) + 0.12*enamel;
+    const rough = 0.3*(1-g) + 0.2*g; const roughE = rough*(1-enamel) + 0.32*enamel;
     orm[o]=255; orm[o+1]=(roughE - engA[i]*0.12)*255; orm[o+2]=(1-enamel)*255; orm[o+3]=255;
   }
   return {col, orm, nrm: normalFromHeight(h, W2, H2, W2/70), W2, H2};
@@ -168,7 +168,7 @@ function faceGeo(){
 function buildCard(logo, renderer, hiRes, onReady){
   const group = new THREE.Group();
   const aniso = renderer.capabilities.getMaxAnisotropy();
-  const W2 = hiRes ? 2048 : 1280;
+  const W2 = typeof hiRes === 'number' ? hiRes : (hiRes ? 2048 : 1280);
   const F = buildFront(logo, W2);
   const faceMat = (T, opts) => new THREE.MeshPhysicalMaterial(Object.assign({
     map: makeTex(T.col, T.W2, T.H2, true, aniso), roughnessMap: makeTex(T.orm, T.W2, T.H2, false, aniso), metalnessMap: null,
