@@ -9,10 +9,10 @@ Site vitrine en français, anglais et arabe, adapté aux téléphones, tablettes
 Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#services`, `#adhesion`, `#maison`, `#contact`).
 
 - **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le rideau se lève sur le site. Jouée à chaque ouverture.
-- **Accueil** : accroche, horloges Londres, Paris, New York, Dubaï, services, adhésion, partenaires réguliers.
-- **Services** : six services détaillés, module « Composez votre voyage », shopping, art et investissements.
+- **Accueil** : un récit de haut en bas : accroche, engagements, pourquoi ABS, services, méthode, partenaires réguliers, fondateur, adhésion, contact.
+- **Services** : six services détaillés, puis shopping, art et investissements.
 - **Adhésion** : carte de membre que l’on fait tourner (survol à la souris ou doigt sur téléphone, clic ou toucher pour la retourner), tarif unique de 4 999 £ par an, avantages, cercle familial direct.
-- **La maison** : manifeste, valeurs, fondateur, brochures 2025.
+- **La maison** : manifeste, valeurs, fondateur (Abdoulaye), engagements, méthode, partenaires, brochures 2025.
 - **Contact** : formulaire de premier contact (besoin, date et lieu, coordonnées), WhatsApp et téléphone.
 
 Contact français sur la version française ; contact britannique sur les versions anglaise et arabe.
@@ -20,9 +20,9 @@ Contact français sur la version française ; contact britannique sur les versio
 ## Fichiers
 
 - `index.html` : structure des pages et intro (CSS et script de l'intro intégrés).
-- `style.css` : mise en forme (titres en Bodoni Moda, texte en Jost).
+- `style.css` : mise en forme (style palace : titres en EB Garamond, texte en Manrope).
 - `i18n.js` : tous les textes en trois langues.
-- `app.js` : navigation, langues, services, voyage, formulaire.
+- `app.js` : navigation, langues, services, formulaire, carte de membre.
 - `img/carte*.webp` : carte de membre en haute définition (page Adhésion).
 - `img/` : photos et éléments graphiques ; `documents/` : brochures PDF.
 
