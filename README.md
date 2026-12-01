@@ -8,7 +8,7 @@ Site vitrine en français, anglais et arabe, adapté aux téléphones, tablettes
 
 Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#services`, `#adhesion`, `#maison`, `#contact`).
 
-- **Intro** : la carte de membre apparaît au centre, pivote légèrement puis zoome sur le médaillon ABS avant d'ouvrir le site. Jouée à chaque ouverture (bouton « Passer »).
+- **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le rideau se lève sur le site. Jouée à chaque ouverture.
 - **Accueil** : accroche, horloges Londres, Paris, New York, Dubaï, services, adhésion, partenaires réguliers.
 - **Services** : six services détaillés, module « Composez votre voyage », shopping, art et investissements.
 - **Adhésion** : carte de membre en haute définition, tarif unique de 4 999 £ par an, avantages, cercle familial direct.
@@ -23,7 +23,7 @@ Contact français sur la version française ; contact britannique sur les versio
 - `style.css` : mise en forme (titres en Bodoni Moda, texte en Jost).
 - `i18n.js` : tous les textes en trois langues.
 - `app.js` : navigation, langues, services, voyage, formulaire.
-- `img/carte*.webp`, `img/intro-medaillon*.webp` : carte et médaillon en haute définition utilisés par l'intro.
+- `img/carte*.webp` : carte de membre en haute définition (page Adhésion).
 - `img/` : photos et éléments graphiques ; `documents/` : brochures PDF.
 
 ## Publication
