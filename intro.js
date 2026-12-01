@@ -94,6 +94,8 @@ const roomMat = new THREE.ShaderMaterial({
     }`
 });
 const room = new THREE.Mesh(roomGeo, roomMat); scene.add(room);
+/* le décor est un fond : il ne masque jamais la carte (évite qu'elle se mélange à la table) */
+roomMat.depthWrite = false; room.renderOrder = -2;
 
 /* ---------- Le ciel : nuages qui défilent, étoiles qui scintillent ---------- */
 const outGeo = new THREE.PlaneGeometry(1, 1, 8, 8);
@@ -120,6 +122,7 @@ const outMat = new THREE.ShaderMaterial({
     }`
 });
 const outside = new THREE.Mesh(outGeo, outMat); scene.add(outside);
+outMat.depthWrite = false; outside.renderOrder = -3;
 
 const tmpV = new THREE.Vector3();
 function placeLayers(){
@@ -182,6 +185,7 @@ function shadowTex(){
   return new THREE.CanvasTexture(c);
 }
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W*1.45, CARD_H*1.6), new THREE.MeshBasicMaterial({map:shadowTex(), transparent:true, opacity:0, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2}));
+shadow.renderOrder = -1; shadow.material.depthTest = false;
 scene.add(shadow);
 
 /* ---------- Rendu ---------- */
@@ -196,15 +200,12 @@ composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
 let card = null, cardScale = 1;
 const restPos = new THREE.Vector3(), restQ = new THREE.Quaternion(), hoverPos = new THREE.Vector3(), hoverQ = new THREE.Quaternion(), padN = new THREE.Vector3();
 function computeRest(){
-  const c = toWorld(0.556, 0.75, depthAt(0.556, 0.75), new THREE.Vector3());
-  const near = toWorld(0.556, 0.88, depthAt(0.556, 0.88), new THREE.Vector3());
-  const far = toWorld(0.556, 0.68, depthAt(0.556, 0.68), new THREE.Vector3());
-  const t = far.clone().sub(near).normalize(), x = new THREE.Vector3(1,0,0);
-  padN.crossVectors(x, t).normalize();
-  const m = new THREE.Matrix4().makeBasis(x, t, padN);
-  restQ.setFromRotationMatrix(m);
-  restPos.copy(c).addScaledVector(padN, 0.014);
-  shadow.quaternion.copy(restQ); shadow.position.copy(c).addScaledVector(padN, 0.002);
+  /* la carte repose à plat sur le sous-main : orientation fixée (la profondeur estimée de la photo est trop approximative pour s'y fier) */
+  const c = toWorld(0.556, 0.69, depthAt(0.556, 0.69), new THREE.Vector3());
+  restQ.setFromEuler(new THREE.Euler(-1.2, 0.02, 0.035));
+  padN.set(0, 0, 1).applyQuaternion(restQ);
+  restPos.copy(c).addScaledVector(padN, 0.02);
+  shadow.quaternion.copy(restQ); shadow.position.copy(restPos).addScaledVector(padN, -0.012);
   hoverPos.set(0, 0.0, 0.12);
   hoverQ.setFromEuler(new THREE.Euler(-0.05, 0.22, 0.015));
 }
