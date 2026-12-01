@@ -22,6 +22,7 @@ function applyTexts(){
   document.title = t('meta');
   /* contact français en français, contact britannique en anglais et en arabe */
   const ph = lang === 'fr' ? {tel:'+33679909090', txt:'+33 6 79 90 90 90', wa:'33679909090'} : {tel:'+447490900900', txt:'+44 7 490 900 900', wa:'447490900900'};
+  if (window.__cardLang) window.__cardLang(lang);
   $$('[data-phone]').forEach(el => { el.href = 'tel:' + ph.tel; el.setAttribute('aria-label', t('ph.call') + ' ' + ph.txt); const s = el.querySelector('span'); if (s) s.textContent = ph.txt; });
   $$('[data-wa]').forEach(el => { el.href = 'https://wa.me/' + ph.wa; });
   $$('[data-brochure]').forEach(el => { el.href = `documents/abs-vip-consulting-${lang === 'fr' ? 'fr' : 'en'}-2025.pdf`; });
@@ -174,4 +175,62 @@ route();
 
 /* l'intro 3D rend la main ici */
 window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => { hdr.style.transition = 'opacity .9s ease'; hdr.style.opacity = 1; }); };
+})();
+
+/* ---------- Carte de membre : on la fait tourner ---------- */
+(function(){
+  const card = document.getElementById('mcard'); if (!card) return;
+  const hint = document.getElementById('mhint'), stage = card.closest('.mstage');
+  /* guilloché : vagues fines gravées, comme un cadran de haute horlogerie */
+  let d = '';
+  for (let k = -6; k < 64; k++){
+    const y0 = k * 9.2; let p = `M -10 ${y0.toFixed(1)}`;
+    for (let x = 0; x <= 880; x += 22){ const y = y0 + Math.sin(x/74 + k*.19)*15 + Math.sin(x/31 - k*.07)*3.2; p += ` L ${x} ${y.toFixed(1)}`; }
+    d += `<path d="${p}"/>`;
+  }
+  card.querySelector('.mguil').innerHTML = `<g fill="none" stroke="#d8cca8" stroke-opacity=".16" stroke-width=".7">${d}</g><g fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".7" transform="translate(0 1)">${d}</g>`;
+  let flipped = false;
+  const doFlip = () => { flipped = !flipped; card.style.setProperty('--flip', flipped ? '180deg' : '0deg'); card.setAttribute('aria-pressed', flipped); hint.setAttribute('aria-pressed', flipped); };
+  let dragged = false;
+  card.addEventListener('click', () => { if (dragged){ dragged = false; return; } doFlip(); }); hint.addEventListener('click', doFlip);
+  /* téléphone : on incline la carte du doigt, un simple toucher la retourne */
+  let sx = 0, sy = 0, down = false;
+  card.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; down = true; dragged = false; sx = e.clientX; sy = e.clientY; });
+  card.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!dragged && Math.abs(dx) < 8) return;
+    dragged = true;
+    const r = card.getBoundingClientRect();
+    const ry = Math.max(-28, Math.min(28, dx / r.width * 60)), rx = Math.max(-14, Math.min(14, -dy / r.height * 30));
+    card.classList.add('is-tracking');
+    card.style.setProperty('--ry', ry + 'deg'); card.style.setProperty('--rx', rx + 'deg');
+    card.style.setProperty('--mx', (50 + ry * 1.6) + '%'); card.style.setProperty('--my', (50 - rx * 2.4) + '%');
+  });
+  const release = () => { if (!down) return; down = false; card.classList.remove('is-tracking'); ['--rx','--ry','--mx','--my'].forEach(p => card.style.removeProperty(p)); setTimeout(() => { dragged = false; }, 350); };
+  card.addEventListener('pointerup', release); card.addEventListener('pointercancel', release);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doFlip(); } });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    stage.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      card.classList.add('is-tracking');
+      card.style.setProperty('--ry', `${(x - .5) * 22}deg`); card.style.setProperty('--rx', `${(.5 - y) * 16}deg`);
+      card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`);
+    });
+    stage.addEventListener('mouseleave', () => { card.classList.remove('is-tracking'); ['--rx','--ry','--mx','--my'].forEach(p => card.style.removeProperty(p)); });
+  }
+  window.__cardLang = l => {
+    const T = {fr:['Retourner la carte','Votre nom','Assistance 24/7','E-mail','Carte de membre ABS VIP Consulting, cliquez pour la retourner'],
+               en:['Turn the card over','Your name','24/7 assistance','Email','ABS VIP Consulting membership card, click to turn it over'],
+               ar:['اقلبوا البطاقة','Your name','24/7 assistance','Email','بطاقة عضوية ABS VIP Consulting، انقروا لقلبها']}[l] || null;
+    if (!T) return;
+    hint.textContent = T[0]; card.setAttribute('aria-label', T[4]);
+    document.getElementById('mc-name').textContent = T[1];
+    document.getElementById('mc-avail').textContent = T[2];
+    document.getElementById('mc-mail').textContent = T[3];
+    document.getElementById('mc-phone').textContent = l === 'fr' ? '+33 6 79 90 90 90' : '+44 7 490 900 900';
+  };
+  window.__cardLang(document.documentElement.lang || 'fr');
 })();
