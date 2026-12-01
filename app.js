@@ -1,4 +1,4 @@
-/* ABS VIP Consulting — navigation par pages, langues, services, voyage, formulaire, carte 3D */
+/* ABS VIP Consulting — navigation par pages, langues, services, formulaire, carte de membre */
 (function(){
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -39,70 +39,23 @@ function setLang(l){
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
-/* ---------- Horloges ---------- */
-const CITIES = [['c.london','Europe/London'],['c.paris','Europe/Paris'],['c.ny','America/New_York'],['c.dubai','Asia/Dubai']];
-function clocks(){
-  const box = $('.clocks'); if (!box) return;
-  const f = tz => new Intl.DateTimeFormat('fr-FR', {hour:'2-digit', minute:'2-digit', timeZone:tz}).format(new Date());
-  box.innerHTML = `<p>${t('h.clocks')}</p>` + CITIES.map(([k,tz]) => `<div class="clock"><small>${t(k)}</small><b dir="ltr">${f(tz)}</b></div>`).join('');
-}
-setInterval(clocks, 30000);
-
 /* ---------- Services ---------- */
 const srcset = n => `<img src="img/${n}.webp" srcset="img/${n}-m.webp 960w, img/${n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="" loading="lazy" decoding="async">`;
 function services(){
   const S = SERVICES[lang], U = UI[lang];
   $('#home-cards').innerHTML = MAIN.map(([i, img], n) => `
-    <li><a class="card rv" href="#services-${SLUG[n]}"><div class="im">${srcset(img)}</div>
-      <div class="tx"><h3>${esc(S[i].title)}</h3><p>${S[i].short}</p><span class="link">${esc(U.more)}</span></div></a></li>`).join('');
+    <li class="rv"><a class="svr" href="#services-${SLUG[n]}"><div class="im">${srcset(img)}</div>
+      <div class="tx"><span class="n" aria-hidden="true">0${n+1}</span><h3>${esc(S[i].title)}</h3><p>${S[i].short}</p></div><span class="go" aria-hidden="true"></span></a></li>`).join('');
   $('#svc-index').innerHTML = MAIN.map(([i], n) => `<a href="#services-${SLUG[n]}">${esc(S[i].title)}</a>`).join('')
-    + `<a href="#services-composer">${t('co.title')}</a><a href="#services-autres">${t('o.title')}</a>`;
+    + `<a href="#services-autres">${t('o.title')}</a>`;
   $('#svc-list').innerHTML = MAIN.map(([i, img, need], n) => `
     <article class="svc" id="services-${SLUG[n]}" data-anchor="services-${SLUG[n]}">
       <div class="im rv">${srcset(img)}</div>
-      <div class="rv"><h2>${esc(S[i].title)}</h2>${S[i].long.map(p => `<p>${p}</p>`).join('')}
-        <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="${need}">${t('sv.ask')}</a>${SLUG[n] === 'voyages' ? `<a class="btn btn-line" href="#services-composer">${t('sv.composeLink')}</a>` : ''}</div></div>
+      <div class="rv"><span class="n" aria-hidden="true">0${n+1}</span><h2>${esc(S[i].title)}</h2>${S[i].long.map(p => `<p>${p}</p>`).join('')}
+        <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="${need}">${t('sv.ask')}</a></div></div>
     </article>`).join('');
   $('#others').innerHTML = OTHER.map(([i, need]) => `<li class="rv"><h3>${esc(S[i].title)}</h3><p>${S[i].long[0]}</p><a class="link" href="#contact" data-need="${need}">${t('sv.ask')}</a></li>`).join('');
 }
-
-/* ---------- Composez votre voyage ---------- */
-const trip = { d:0, envies:new Set(), nights:7, pax:2, mode:'jet' };
-function composer(){
-  const D = DESTS[lang], L = UI[lang], E = ENVIES[lang];
-  const keys = Object.keys(E);
-  if (!trip.envies.size || ![...trip.envies].every(k => keys.includes(k))) trip.envies = new Set([keys[1]]);
-  $('#dests').innerHTML = D.map((d, i) => `<button type="button" class="dest" role="radio" aria-checked="${i === trip.d}" data-i="${i}"><img src="${d.img}" alt="" loading="lazy"><span><strong>${esc(d.name)}</strong><small>${esc(d.vol)}</small></span></button>`).join('');
-  $('#envies').innerHTML = keys.map(k => `<button type="button" class="chip" aria-pressed="${trip.envies.has(k)}">${esc(k)}</button>`).join('');
-  const d = D[trip.d], jet = trip.mode === 'jet';
-  $('#c-nights').textContent = L.nights(trip.nights); $('#c-pax').textContent = trip.pax; $('#c-range').value = trip.nights;
-  $$('.seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === trip.mode)));
-  const img = $('#c-img'); if (img.getAttribute('src') !== d.img){ img.src = d.img; img.style.objectPosition = d.pos || '50% 50%'; }
-  $('#c-name').textContent = d.name; $('#c-sub').textContent = d.sub;
-  $('#m-n').textContent = L.nights(trip.nights); $('#m-p').textContent = trip.pax; $('#m-f').textContent = jet ? L.jet : L.firstShort;
-  const lc = s => L.lcFirst ? s.charAt(0).toLowerCase() + s.slice(1) : s;
-  const apt = jet ? d.apt : (d.aptFirst || d.apt), tr = jet ? d.transfer : (d.transferFirst || d.transfer);
-  const rows = [{k:L.day(1), t: jet ? L.tJet : L.tFirst, x: L.dep(jet ? L.fromJet : L.fromFirst, apt, tr, lc(d.stay))}];
-  const exps = [{t:L.sig, x:d.signature}, ...[...trip.envies].map(e => ({t:e, x:E[e]}))];
-  const middle = trip.nights - 1, used = Math.min(exps.length, middle);
-  for (let i=0;i<used;i++) rows.push({k:L.day(i+2), ...exps[i]});
-  const rest = middle - used;
-  if (rest > 0) rows.push({k: rest === 1 ? L.day(used+2) : L.days(used+2, trip.nights), t:L.restT, x:L.restX});
-  rows.push({k:L.day(trip.nights+1), t:L.backT, x: jet ? L.backJet : L.backFirst});
-  $('#c-list').innerHTML = rows.map(r => `<li><span class="k">${r.k}</span><span><span class="t">${esc(r.t)}</span><span class="x">${r.x}</span></span></li>`).join('');
-}
-$('#dests').addEventListener('click', e => { const b = e.target.closest('.dest'); if (b){ trip.d = +b.dataset.i; composer(); } });
-$('#envies').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const k = b.textContent;
-  if (trip.envies.has(k)){ if (trip.envies.size > 1) trip.envies.delete(k); } else trip.envies.add(k); composer(); });
-$('#c-range').addEventListener('input', e => { trip.nights = +e.target.value; composer(); });
-$$('.stepper button').forEach(b => b.addEventListener('click', () => { trip.pax = Math.max(1, Math.min(12, trip.pax + +b.dataset.d)); composer(); }));
-$$('.seg button').forEach(b => b.addEventListener('click', () => { trip.mode = b.dataset.mode; composer(); }));
-$('#c-cta').addEventListener('click', () => {
-  const D = DESTS[lang], L = UI[lang];
-  needs = new Set(['trip']);
-  presetMsg = L.msg(D[trip.d].name, [...trip.envies].join(', '), trip.nights, trip.pax, trip.mode === 'jet' ? L.jetLow : L.firstLow);
-  $('#f-place').value = D[trip.d].name;
-});
 
 /* ---------- Formulaire de premier contact ---------- */
 function needChips(){
@@ -161,7 +114,11 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 
 /* ---------- En-tête et menu ---------- */
 const hdr = $('#hdr');
-function solid(){ hdr.classList.toggle('solid', scrollY > 30 || current !== 'accueil'); }
+const mbar = $('#mbar');
+function solid(){
+  hdr.classList.toggle('solid', scrollY > 30 || current !== 'accueil');
+  if (mbar) mbar.classList.toggle('show', current !== 'accueil' || scrollY > innerHeight * .7);
+}
 addEventListener('scroll', solid, {passive:true});
 const burger = $('.burger');
 function menu(open){ root.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', t(open ? 'n.close' : 'n.open')); document.body.style.overflow = open ? 'hidden' : ''; }
@@ -169,7 +126,7 @@ burger.addEventListener('click', () => menu(!root.classList.contains('menu-open'
 addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ---------- Rendu complet (au chargement et à chaque changement de langue) ---------- */
-function render(){ applyTexts(); clocks(); services(); composer(); needChips(); reveals(document); }
+function render(){ applyTexts(); services(); needChips(); reveals(document); }
 render();
 route();
 
