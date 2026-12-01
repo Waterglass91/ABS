@@ -48,7 +48,7 @@ function clocks(){
 setInterval(clocks, 30000);
 
 /* ---------- Services ---------- */
-const srcset = n => `<picture><source media="(max-width:760px)" srcset="img/${n}-m.webp"><img src="img/${n}.webp" alt="" loading="lazy" decoding="async"></picture>`;
+const srcset = n => `<img src="img/${n}.webp" srcset="img/${n}-m.webp 960w, img/${n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="" loading="lazy" decoding="async">`;
 function services(){
   const S = SERVICES[lang], U = UI[lang];
   $('#home-cards').innerHTML = MAIN.map(([i, img], n) => `
@@ -193,7 +193,7 @@ function makeViewer(stage){
   let card = null, rotY = -0.35, rotX = 0.08, tY = -0.35, tX = 0.08, drag = null, moved = 0, running = true, last = 0, idle = 0;
   const logo = new Image(); logo.src = 'img/medal.webp';
   const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 40px Jost'), document.fonts.load('500 40px "Bodoni Moda"')]).catch(()=>{}) : Promise.resolve();
-  Promise.all([logo.decode ? logo.decode() : Promise.resolve(), fonts]).then(() => { buildCard(logo, renderer, !touch, g => { card = g; scene.add(card); }); }).catch(() => { renderer.dispose(); stage.innerHTML = ''; fallback(); });
+  Promise.all([logo.decode ? logo.decode() : Promise.resolve(), fonts]).then(() => { buildCard(logo, renderer, 2048, g => { card = g; scene.add(card); }); }).catch(() => { renderer.dispose(); stage.innerHTML = ''; fallback(); });
   function size(){
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); cam.aspect = w / h;
