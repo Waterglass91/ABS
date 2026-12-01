@@ -28,7 +28,8 @@ const touch = matchMedia('(pointer: coarse)').matches;
 function say(txt){ statusEl.textContent = txt; statusEl.style.opacity = 1; }
 
 /* Unités : hauteur de l'écran = 1, écran = plan z = 0, la cabine est derrière (z < 0) */
-const H = 0.5, EZ0 = 1.6, ASPECT = 1672/941, OVERSCAN = 1.25;
+const H = 0.5, EZ0 = 1.6, ASPECT = 1672/941;
+let OVERSCAN = 1.25;
 const D_NEAR = 0.45, D_FAR = 3.6, D_OUT = 9;
 const CROP = {u0:440/1672, uw:1232/1672, vh:520/941};
 let W = 0.5, Hs = 1, Ws = 1, FX = 0.5;
@@ -50,6 +51,8 @@ const img = id => document.getElementById('i3-' + id);
 const texFrom = (el, srgb) => { const t = new THREE.Texture(el); t.needsUpdate = true; t.anisotropy = 8; if (srgb) t.encoding = THREE.sRGBEncoding; return t; };
 
 function layout(){
+  /* en portrait la photo est déjà très recadrée : on évite de l'agrandir davantage */
+  OVERSCAN = (W/H < 1.1) ? 1.06 : 1.25;
   Hs = Math.max(2*H, 2*W/ASPECT) * OVERSCAN; Ws = Hs * ASPECT;
   /* en portrait, on centre le plateau et la carte */
   FX = (W/H < 1.1) ? 0.555 : 0.5;
@@ -191,6 +194,8 @@ scene.add(shadow);
 /* ---------- Rendu ---------- */
 const rt = new THREE.WebGLMultisampleRenderTarget(1, 1, {type:THREE.HalfFloatType}); rt.samples = 4;
 const composer = new THREE.EffectComposer(renderer, rt);
+/* avec une cible de rendu fournie, le composer travaille par défaut en 1x : on l'aligne sur la densité de l'écran */
+composer.setPixelRatio(renderer.getPixelRatio());
 composer.addPass(new THREE.RenderPass(scene, camera));
 const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(1,1), 0.5, 0.5, 0.78);
 composer.addPass(bloom);
@@ -253,7 +258,7 @@ if (touch && 'DeviceOrientationEvent' in window){
 }
 function updateCamera(){
   const lim = Math.min(0.4, 0.55*W);
-  const ex = Math.max(-lim, Math.min(lim, eye.x)), ey = Math.max(-0.24, Math.min(0.24, eye.y)), ez = eye.z;
+  const ex = Math.max(-lim, Math.min(lim, eye.x)), ey = Math.max(-(W/H < 1.1 ? 0.04 : 0.24), Math.min(W/H < 1.1 ? 0.04 : 0.24, eye.y)), ez = eye.z;
   const near = 0.01, k = near / ez;
   camera.position.set(ex, ey, ez); camera.quaternion.set(0,0,0,1);
   camera.projectionMatrix.makePerspective((-W - ex)*k, (W - ex)*k, (H - ey)*k, (-H - ey)*k, near, 80);
@@ -407,7 +412,7 @@ Promise.all(imgs.map(el => el.decode ? el.decode() : Promise.resolve()).concat([
   roomMat.uniforms.tMask.value = texFrom(img('masks'), false);
   const outTex = texFrom(img('outside'), false); outTex.wrapS = outTex.wrapT = THREE.ClampToEdgeWrapping; outMat.uniforms.tOut.value = outTex;
   scene.environment = makeEnv(texFrom(img('photo'), true));
-  buildCard(img('logo'), renderer, !touch, g => {
+  buildCard(img('logo'), renderer, 2048, g => {
     clearTimeout(giveUp);
     card = g; scene.add(card);
     ready = true; resize();
