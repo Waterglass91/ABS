@@ -43,9 +43,6 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.data
 const srcset = n => `<img src="img/${n}.webp" srcset="img/${n}-m.webp 960w, img/${n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="" loading="lazy" decoding="async">`;
 function services(){
   const S = SERVICES[lang], U = UI[lang];
-  $('#home-cards').innerHTML = MAIN.map(([i, img], n) => `
-    <li class="rv"><a class="svr" href="#services-${SLUG[n]}"><div class="im">${srcset(img)}</div>
-      <div class="tx"><span class="n" aria-hidden="true">0${n+1}</span><h3>${esc(S[i].title)}</h3><p>${S[i].short}</p></div><span class="go" aria-hidden="true"></span></a></li>`).join('');
   $('#svc-index').innerHTML = MAIN.map(([i], n) => `<a href="#services-${SLUG[n]}">${esc(S[i].title)}</a>`).join('')
     + `<a href="#services-autres">${t('o.title')}</a>`;
   $('#svc-list').innerHTML = MAIN.map(([i, img, need], n) => `
@@ -93,19 +90,22 @@ function reveals(scope){ $$('.rv', scope).forEach(el => { if (reduced || !io) el
 /* ---------- Pages ---------- */
 const PAGES = ['accueil','services','adhesion','maison','contact'];
 let current = '';
+let first = true;
 function route(){
   let h = decodeURIComponent(location.hash.slice(1));
+  /* à l'ouverture du site, on arrive toujours sur le bureau */
+  if (first){ first = false; if (!['fr','en','ar'].includes(h)){ h = 'accueil'; if (location.hash !== '#accueil') history.replaceState(null, '', '#accueil'); } }
   if (['fr','en','ar'].includes(h)){ setLang(h); h = 'accueil'; history.replaceState(null, '', '#accueil'); }
   let page = h.split('-')[0]; if (!PAGES.includes(page)) page = 'accueil';
   if (page !== current){
     $$('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
     current = page;
+    root.classList.toggle('deskmode', page === 'accueil');
     if (!h.includes('-')) scrollTo(0, 0);
   } else if (!h.includes('-')) scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
   $$('[data-route]').forEach(a => { if (a.dataset.route === page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if (h.includes('-')){ const el = document.querySelector(`[data-anchor="${CSS.escape(h)}"]`); if (el) requestAnimationFrame(() => el.scrollIntoView({behavior:'auto'})); }
   if (page === 'contact'){ needChips(); if (presetMsg && !$('#f-msg').value) $('#f-msg').value = presetMsg; }
-  menu(false);
   reveals($(`.page[data-page="${page}"]`));
   solid();
 }
@@ -116,14 +116,11 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 const hdr = $('#hdr');
 const mbar = $('#mbar');
 function solid(){
-  hdr.classList.toggle('solid', scrollY > 30 || current !== 'accueil');
-  if (mbar) mbar.classList.toggle('show', current !== 'accueil' || scrollY > innerHeight * .7);
+  hdr.classList.toggle('solid', current !== 'accueil');
+  if (mbar) mbar.classList.toggle('show', current !== 'accueil');
+  const bd = $('#backdesk'); if (bd) bd.classList.toggle('show', current !== 'accueil');
 }
 addEventListener('scroll', solid, {passive:true});
-const burger = $('.burger');
-function menu(open){ root.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', t(open ? 'n.close' : 'n.open')); document.body.style.overflow = open ? 'hidden' : ''; }
-burger.addEventListener('click', () => menu(!root.classList.contains('menu-open')));
-addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ---------- Rendu complet (au chargement et à chaque changement de langue) ---------- */
 function render(){ applyTexts(); services(); needChips(); reveals(document); }
@@ -132,6 +129,102 @@ route();
 
 /* l'intro 3D rend la main ici */
 window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => { hdr.style.transition = 'opacity .9s ease'; hdr.style.opacity = 1; }); };
+/* ---------- Le bureau : chaque objet ouvre un service ---------- */
+(function(){
+  const desk = $('#desk'); if (!desk) return;
+  const box = $('#deskbox'), spots = $('#spots'), med = $('#deskmed'), img = $('.deskimg', desk);
+  /* [centre x, centre y, largeur, hauteur, étiquette x, étiquette y, alignement] en % de l'image */
+  const ITEMS = [
+    {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,35.4,23.7,16.4, 3,18.2,'l']},
+    {k:'trip',    href:'#services-voyages',    L:[80.6,25.4,27.8,20.4, 80.6,13,'c'],   P:[83.8,27.2,32.4,17.9, 97,17.4,'r']},
+    {k:'house',   href:'#maison',              L:[55.6,36.1,20.3,35.1, 56.5,34,'c'],   P:[30.5,40,45,25.2, 28,40.5,'c']},
+    {k:'member',  href:'#adhesion',            L:[40.7,42.9,22.4,30.6, 40.7,61,'c'],   P:[51.1,51.9,37.9,28.3, 52,57.6,'c']},
+    {k:'car',     href:'#services-chauffeur',  L:[7.3,56.1,9.4,33, 2.5,76,'l'],        P:[11.2,54.3,17.1,15.8, 3,64,'l']},
+    {k:'sec',     href:'#services-protection', L:[81.6,47.3,24.2,17, 81.6,58.5,'c'],   P:[87.1,49,20.5,21.5, 97,61.5,'r']},
+    {k:'hotel',   href:'#services-hotels',     L:[15.8,76.5,13.2,21.3, 15.8,90.5,'c'], P:[15.7,71.6,20.3,9.5, 3,78.6,'l']},
+    {k:'vip',     href:'#services-vip',        L:[80.4,72.8,31.7,25.5, 80.4,89,'c'],   P:[79.9,69.4,40.3,15.6, 97,79,'r']},
+    {k:'contact', href:'#contact',             L:[45.2,79.9,31.5,35.8, 37.5,71,'c'],   P:[48.5,88.8,53.1,20.9, 36,86,'c']}
+  ];
+  const MED = {L:[40.86,39.67,3.69,5.07], P:[52.93,47.37,7.27,4.06]};
+  /* zone à garder visible (objets et étiquettes), en % de l'image */
+  const SAFE = {L:[2,11,97.5,97], P:[1.5,15.5,98.5,97.5]}, AR = {L:1672/941, P:941/1672};
+  spots.innerHTML = ITEMS.map(it => `<a class="spot" href="${it.href}" data-k="${it.k}"><span class="tag"><i></i><span data-t="dk.${it.k}">${t('dk.' + it.k)}</span></span></a>`).join('');
+  const mq = matchMedia('(max-aspect-ratio: 4/5), (max-width: 760px)');
+  /* le bureau remplit toute la fenêtre, sans jamais couper un objet */
+  function fit(){
+    const key = mq.matches ? 'P' : 'L', ar = AR[key];
+    const [x0, y0, x1, y1] = SAFE[key].map(v => v / 100);
+    const vw = desk.clientWidth, vh = desk.clientHeight;
+    const head = $('.deskhead', desk), hd = head ? head.offsetTop + head.offsetHeight + 10 : 0;
+    /* l'image couvre la fenêtre, mais les objets restent entre le titre et le bas de l'écran */
+    let iw = Math.max(vw, vh * ar);
+    iw = Math.min(iw, vw / (x1 - x0), (vh - hd) * ar / (y1 - y0));
+    const ih = iw / ar;
+    const left = iw >= vw ? Math.min(0, Math.max(vw - iw, vw/2 - iw * (x0 + x1) / 2)) : (vw - iw) / 2;
+    let top = ih >= vh ? Math.min(0, Math.max(vh - ih, hd - ih * y0)) : vh - ih;
+    if (top + ih * y1 > vh) top = vh - ih * y1;
+    if (top + ih * y0 < hd) top = hd - ih * y0;
+    Object.assign(box.style, {width:`${iw}px`, height:`${ih}px`, left:`${left}px`, top:`${top}px`});
+    desk.classList.toggle('band', top > 1);
+  }
+  function layout(){
+    const P = mq.matches, key = P ? 'P' : 'L';
+    desk.classList.toggle('is-p', P);
+    $$('.spot', spots).forEach((a, n) => {
+      const [cx, cy, w, h, lx, ly, al] = ITEMS[n][key];
+      Object.assign(a.style, {left:`${cx - w/2}%`, top:`${cy - h/2}%`, width:`${w}%`, height:`${h}%`});
+      const tag = a.firstElementChild;
+      tag.style.left = `${(lx - (cx - w/2)) / w * 100}%`; tag.style.top = `${(ly - (cy - h/2)) / h * 100}%`;
+      tag.style.setProperty('--tx', al === 'l' ? '0%' : al === 'r' ? '-100%' : '-50%');
+      a.dataset.c = `${cx},${cy},${w},${h}`;
+    });
+    const [mx, my, mw, mh] = MED[key];
+    Object.assign(med.style, {left:`${mx - mw/2}%`, top:`${my - mh/2}%`, width:`${mw}%`, height:`${mh}%`});
+    fit();
+  }
+  layout(); mq.addEventListener('change', layout);
+  addEventListener('resize', fit);
+  /* lumière sur l'objet survolé */
+  const light = a => {
+    const [cx, cy, w, h] = a.dataset.c.split(',').map(Number);
+    desk.style.setProperty('--hx', cx + '%'); desk.style.setProperty('--hy', cy + '%');
+    desk.style.setProperty('--hw', (w * .85 + 4) + '%'); desk.style.setProperty('--hh', (h * .85 + 4) + '%');
+    desk.classList.add('focus'); a.classList.add('on');
+  };
+  const unlight = a => { desk.classList.remove('focus'); a.classList.remove('on'); };
+  $$('.spot', spots).forEach(a => {
+    a.addEventListener('mouseenter', () => light(a)); a.addEventListener('mouseleave', () => unlight(a));
+    a.addEventListener('focus', () => light(a)); a.addEventListener('blur', () => unlight(a));
+    a.addEventListener('click', e => {
+      if (reduced || e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); zoomTo(a);
+    });
+  });
+  /* on plonge vers l'objet, puis la page du service s'ouvre */
+  let veil, busy = false;
+  function zoomTo(a){
+    if (busy) return; busy = true;
+    light(a);
+    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const px = r.left + r.width/2, py = r.top + r.height/2;
+    const s = Math.min(3, Math.max(1.8, Math.min(innerWidth / r.width, innerHeight / r.height) * .55));
+    box.style.transformOrigin = `${px - b.left}px ${py - b.top}px`; desk.classList.add('zooming');
+    const tx = innerWidth/2 - px, ty = innerHeight/2 - py;
+    box.animate([{transform:'none'},{transform:`translate(${tx}px,${ty}px) scale(${s})`}], {duration:1000, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'});
+    if (!veil){ veil = document.createElement('div'); veil.className = 'veil'; document.body.appendChild(veil); }
+    veil.animate([{opacity:0},{opacity:1}], {duration:420, delay:700, easing:'ease-in', fill:'forwards'})
+      .onfinish = () => {
+        location.hash = a.getAttribute('href');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          veil.animate([{opacity:1},{opacity:0}], {duration:520, easing:'ease-out', fill:'forwards'});
+          box.getAnimations().forEach(x => x.cancel()); desk.classList.remove('zooming'); unlight(a); busy = false;
+        }));
+      };
+  }
+  /* après l'intro : les étiquettes apparaissent */
+  window.__deskReady = () => desk.classList.add('ready');
+  if (!document.getElementById('i0')) desk.classList.add('ready');
+})();
 })();
 
 /* ---------- Carte de membre : on la fait tourner ---------- */
@@ -191,3 +284,4 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   };
   window.__cardLang(document.documentElement.lang || 'fr');
 })();
+
