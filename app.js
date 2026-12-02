@@ -64,7 +64,10 @@ $('#needs').addEventListener('click', e => { const b = e.target.closest('.chip')
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-need]'); if (!a) return;
   needs = new Set([a.dataset.need]); presetMsg = '';
+  /* une formule choisie pré-remplit le message, s'il est encore vide */
+  if (a.dataset.tier){ presetMsg = t('tier.msg').replace('{t}', a.dataset.tier); const m = $('#f-msg'); if (m && !m.dataset.touched) m.value = ''; }
 });
+$('#f-msg').addEventListener('input', e => { e.target.dataset.touched = '1'; });
 $('#f-flex').addEventListener('change', e => { $('#f-date').disabled = e.target.checked; if (e.target.checked) $('#g-date').classList.remove('bad'); });
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
