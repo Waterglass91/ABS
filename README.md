@@ -8,7 +8,7 @@ Site vitrine en français, anglais et arabe, adapté aux téléphones, tablettes
 
 Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#services`, `#adhesion`, `#maison`, `#contact`).
 
-- **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le rideau se lève sur le site. Jouée à chaque ouverture.
+- **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le médaillon vient se poser sur la carte, dans l'étui du bureau. Jouée à chaque ouverture.
 - **Accueil = le bureau** : il remplit toute la fenêtre, sans défilement, et le site s'ouvre toujours dessus. Toute la navigation passe par les objets : passeport (jets), clé (chauffeur), carte-clé (hôtels), carte marine (voyages), oreillette (protection), billets (événements), carte dans l'étui (adhésion), couvercle de l'étui (la maison), carnet (contact). Sur les autres pages, un bouton « Retour au bureau » dans l'en-tête.
 - **Services** : six services détaillés, puis shopping, art et investissements.
 - **Adhésion** : carte de membre que l’on fait tourner (survol à la souris ou doigt sur téléphone, clic ou toucher pour la retourner), tarif unique de 4 999 £ par an, avantages, cercle familial direct.
@@ -23,6 +23,7 @@ Contact français sur la version française ; contact britannique sur les versio
 - `style.css` : mise en forme (style palace : titres en EB Garamond, texte en Manrope).
 - `i18n.js` : tous les textes en trois langues.
 - `app.js` : navigation, langues, services, formulaire, carte de membre.
+- `img/bureau-*.webp` : le bureau (paysage pour ordinateur, portrait pour téléphone).
 - `img/carte*.webp` : carte de membre en haute définition (page Adhésion).
 - `img/` : photos et éléments graphiques ; `documents/` : brochures PDF.
 
