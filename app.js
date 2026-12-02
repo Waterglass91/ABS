@@ -118,6 +118,7 @@ const mbar = $('#mbar');
 function solid(){
   hdr.classList.toggle('solid', scrollY > 30 || current !== 'accueil');
   if (mbar) mbar.classList.toggle('show', current !== 'accueil' || scrollY > innerHeight * .7);
+  const bd = $('#backdesk'); if (bd) bd.classList.toggle('show', current !== 'accueil');
 }
 addEventListener('scroll', solid, {passive:true});
 const burger = $('.burger');
@@ -132,6 +133,80 @@ route();
 
 /* l'intro 3D rend la main ici */
 window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => { hdr.style.transition = 'opacity .9s ease'; hdr.style.opacity = 1; }); };
+/* ---------- Le bureau : chaque objet ouvre un service ---------- */
+(function(){
+  const desk = $('#desk'); if (!desk) return;
+  const box = $('#deskbox'), spots = $('#spots'), med = $('#deskmed'), img = $('.deskimg', desk);
+  /* [centre x, centre y, largeur, hauteur, étiquette x, étiquette y, alignement] en % de l'image */
+  const ITEMS = [
+    {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,35.4,23.7,16.4, 3,18.2,'l']},
+    {k:'trip',    href:'#services-voyages',    L:[80.6,25.4,27.8,20.4, 80.6,13,'c'],   P:[83.8,27.2,32.4,17.9, 97,17.4,'r']},
+    {k:'member',  href:'#adhesion',            L:[47.6,38.7,36.3,39.6, 47.6,60.5,'c'], P:[39.2,46.6,62.4,38.7, 30,42.5,'c']},
+    {k:'car',     href:'#services-chauffeur',  L:[7.3,56.1,9.4,33, 2.5,76,'l'],        P:[11.2,54.3,17.1,15.8, 3,64,'l']},
+    {k:'sec',     href:'#services-protection', L:[81.6,47.3,24.2,17, 81.6,58.5,'c'],   P:[87.1,49,20.5,21.5, 97,61.5,'r']},
+    {k:'hotel',   href:'#services-hotels',     L:[15.8,76.5,13.2,21.3, 15.8,90.5,'c'], P:[15.7,71.6,20.3,9.5, 3,78.6,'l']},
+    {k:'vip',     href:'#services-vip',        L:[80.4,72.8,31.7,25.5, 80.4,89,'c'],   P:[79.9,69.4,40.3,15.6, 97,79,'r']},
+    {k:'contact', href:'#contact',             L:[45.2,79.9,31.5,35.8, 37.5,71,'c'],   P:[48.5,88.8,53.1,20.9, 36,86,'c']}
+  ];
+  const MED = {L:[40.86,39.67,3.69,5.07], P:[52.93,47.37,7.27,4.06]};
+  spots.innerHTML = ITEMS.map(it => `<a class="spot" href="${it.href}" data-k="${it.k}"><span class="tag"><i></i><span data-t="dk.${it.k}">${t('dk.' + it.k)}</span></span></a>`).join('');
+  const mq = matchMedia('(max-aspect-ratio: 4/5), (max-width: 760px)');
+  function layout(){
+    const P = mq.matches, key = P ? 'P' : 'L';
+    desk.classList.toggle('is-p', P);
+    $$('.spot', spots).forEach((a, n) => {
+      const [cx, cy, w, h, lx, ly, al] = ITEMS[n][key];
+      Object.assign(a.style, {left:`${cx - w/2}%`, top:`${cy - h/2}%`, width:`${w}%`, height:`${h}%`});
+      const tag = a.firstElementChild;
+      tag.style.left = `${(lx - (cx - w/2)) / w * 100}%`; tag.style.top = `${(ly - (cy - h/2)) / h * 100}%`;
+      tag.style.setProperty('--tx', al === 'l' ? '0%' : al === 'r' ? '-100%' : '-50%');
+      a.dataset.c = `${cx},${cy},${w},${h}`;
+    });
+    const [mx, my, mw, mh] = MED[key];
+    Object.assign(med.style, {left:`${mx - mw/2}%`, top:`${my - mh/2}%`, width:`${mw}%`, height:`${mh}%`});
+  }
+  layout(); mq.addEventListener('change', layout);
+  /* lumière sur l'objet survolé */
+  const light = a => {
+    const [cx, cy, w, h] = a.dataset.c.split(',').map(Number);
+    desk.style.setProperty('--hx', cx + '%'); desk.style.setProperty('--hy', cy + '%');
+    desk.style.setProperty('--hw', (w * .85 + 4) + '%'); desk.style.setProperty('--hh', (h * .85 + 4) + '%');
+    desk.classList.add('focus'); a.classList.add('on');
+  };
+  const unlight = a => { desk.classList.remove('focus'); a.classList.remove('on'); };
+  $$('.spot', spots).forEach(a => {
+    a.addEventListener('mouseenter', () => light(a)); a.addEventListener('mouseleave', () => unlight(a));
+    a.addEventListener('focus', () => light(a)); a.addEventListener('blur', () => unlight(a));
+    a.addEventListener('click', e => {
+      if (reduced || e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); zoomTo(a);
+    });
+  });
+  /* on plonge vers l'objet, puis la page du service s'ouvre */
+  let veil, busy = false;
+  function zoomTo(a){
+    if (busy) return; busy = true;
+    light(a);
+    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const px = r.left + r.width/2, py = r.top + r.height/2;
+    const s = Math.min(3, Math.max(1.8, Math.min(innerWidth / r.width, innerHeight / r.height) * .55));
+    box.style.transformOrigin = `${px - b.left}px ${py - b.top}px`; desk.classList.add('zooming');
+    const tx = innerWidth/2 - px, ty = innerHeight/2 - py;
+    box.animate([{transform:'none'},{transform:`translate(${tx}px,${ty}px) scale(${s})`}], {duration:1000, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'});
+    if (!veil){ veil = document.createElement('div'); veil.className = 'veil'; document.body.appendChild(veil); }
+    veil.animate([{opacity:0},{opacity:1}], {duration:420, delay:700, easing:'ease-in', fill:'forwards'})
+      .onfinish = () => {
+        location.hash = a.getAttribute('href');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          veil.animate([{opacity:1},{opacity:0}], {duration:520, easing:'ease-out', fill:'forwards'});
+          box.getAnimations().forEach(x => x.cancel()); desk.classList.remove('zooming'); unlight(a); busy = false;
+        }));
+      };
+  }
+  /* après l'intro : les étiquettes apparaissent */
+  window.__deskReady = () => desk.classList.add('ready');
+  if (!document.getElementById('i0')) desk.classList.add('ready');
+})();
 })();
 
 /* ---------- Carte de membre : on la fait tourner ---------- */
@@ -191,3 +266,4 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   };
   window.__cardLang(document.documentElement.lang || 'fr');
 })();
+

@@ -62,8 +62,21 @@ html.i0-on,html.i0-on body{overflow:hidden}
 <main>
 <!-- ===================== ACCUEIL ===================== -->
 <section class="page" data-page="accueil">
-  <div class="hero" id="hero">
-    <picture class="ph"><source media="(max-width:760px)" srcset="img/hero-palace-m.webp"><img src="img/hero-palace.webp" alt="" fetchpriority="high"></picture>
+  <section class="desk" id="desk" aria-labelledby="desk-t">
+    <div class="deskbox" id="deskbox">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5), (max-width: 760px)" srcset="img/bureau-p-s.webp 1170w, img/bureau-p.webp 1882w" sizes="100vw">
+        <img class="deskimg" src="img/bureau-l.webp" srcset="img/bureau-l-s.webp 1920w, img/bureau-l.webp 3344w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="deskdim" aria-hidden="true"></div>
+      <span class="deskmed" id="deskmed" aria-hidden="true"></span>
+      <nav class="spots" id="spots" aria-label="Services"></nav>
+    </div>
+    <p class="deskhint" id="desk-t"><span data-t="dk.hint">Choisissez un objet sur le bureau</span></p>
+    <a class="deskdown" href="#accueil-intro" data-t="dk.down" aria-label="Découvrir ABS">Découvrir ABS</a>
+  </section>
+
+  <div class="hero" id="accueil-intro" data-anchor="accueil-intro">
     <div class="wrap">
       <span class="kicker" data-t="hm.kicker">Conciergerie privée · Londres · Paris</span>
       <h1><span data-t="h.l1">Vous demandez,</span><br><em data-t="h.l2">nous orchestrons.</em></h1>
@@ -437,6 +450,7 @@ html.i0-on,html.i0-on body{overflow:hidden}
     <div class="legal"><span data-t="ft.legal"></span><span><a href="#contact" data-t="ft.mentions"></a> · <a href="#contact" data-t="ft.privacy"></a></span></div>
   </div>
 </footer>
+<a class="backdesk" id="backdesk" href="#accueil" data-t="dk.back">Retour au bureau</a>
 <div class="mbar" id="mbar"><a class="btn btn-gold" href="#contact" data-t="n.request">Faire une demande</a><a class="btn btn-line" data-wa href="https://wa.me/33679909090" target="_blank" rel="noopener">WhatsApp</a></div>
 
 
@@ -457,20 +471,40 @@ html.i0-on,html.i0-on body{overflow:hidden}
   function run(){
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !root.animate){
       medal.style.opacity = 1; medal.style.transform = 'none'; wm.style.opacity = 1; wm.style.letterSpacing = '.5em';
-      setTimeout(() => { reveal(); finish(); }, 1200); return;
+      setTimeout(() => { reveal(); if (window.__deskReady) window.__deskReady(); finish(); }, 1200); return;
     }
     const expo = 'cubic-bezier(.16,1,.3,1)';
     medal.animate([{opacity:0, transform:'scale(.85) rotate(-25deg)'},{opacity:1, transform:'scale(1) rotate(0deg)'}], {duration:1400, easing:expo, fill:'forwards'});
     setTimeout(() => medal.classList.add('shine'), 500);
     wm.animate([{opacity:0, letterSpacing:'.2em'},{opacity:1, letterSpacing:'.5em'}], {duration:1200, delay:450, easing:'cubic-bezier(.33,1,.68,1)', fill:'forwards'});
-    /* sortie : le contenu monte et s'efface, puis le rideau se lève */
-    inner.animate([{opacity:1, transform:'none'},{opacity:0, transform:'translateY(-20px)'}], {duration:500, delay:1700, easing:'cubic-bezier(.32,0,.67,0)', fill:'forwards'});
-    const curtain = root.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}], {duration:1100, delay:2150, easing:'cubic-bezier(.87,0,.13,1)', fill:'forwards'});
-    setTimeout(reveal, 2600);
-    curtain.onfinish = finish;
-    setTimeout(() => { reveal(); finish(); }, 6000);
+    const target = document.getElementById('deskmed');
+    const onDesk = target && target.offsetParent && scrollY < 40;
+    if (onDesk){
+      /* sortie : le médaillon recule et vient se poser sur la carte, dans l'étui du bureau */
+      setTimeout(() => {
+        wm.animate([{opacity:1},{opacity:0}], {duration:400, fill:'forwards'});
+        const a = medal.getBoundingClientRect(), b = target.getBoundingClientRect();
+        const sx = b.width / a.width, sy = b.height / a.height;
+        const dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+        medal.getAnimations().forEach(x => { x.commitStyles && x.commitStyles(); x.cancel(); });
+        medal.style.opacity = 1; medal.style.transform = 'none';
+        medal.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`}], {duration:1500, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'});
+        root.animate([{backgroundColor:'rgba(10,10,10,1)'},{backgroundColor:'rgba(10,10,10,0)'}], {duration:1100, delay:350, easing:'ease-in-out', fill:'forwards'});
+        setTimeout(reveal, 900);
+        medal.animate([{opacity:1},{opacity:0}], {duration:450, delay:1450, fill:'forwards'}).onfinish = () => { if (window.__deskReady) window.__deskReady(); finish(); };
+      }, 1750);
+    } else {
+      /* sortie : le contenu monte et s'efface, puis le rideau se lève */
+      inner.animate([{opacity:1, transform:'none'},{opacity:0, transform:'translateY(-20px)'}], {duration:500, delay:1700, easing:'cubic-bezier(.32,0,.67,0)', fill:'forwards'});
+      const curtain = root.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}], {duration:1100, delay:2150, easing:'cubic-bezier(.87,0,.13,1)', fill:'forwards'});
+      setTimeout(reveal, 2600);
+      curtain.onfinish = () => { if (window.__deskReady) window.__deskReady(); finish(); };
+    }
+    setTimeout(() => { reveal(); if (window.__deskReady) window.__deskReady(); finish(); }, 7000);
   }
-  const ready = img.decode ? img.decode().catch(()=>{}) : Promise.resolve();
+  const deskImg = document.querySelector('.deskimg');
+  const dec = el => el && el.decode ? el.decode().catch(()=>{}) : Promise.resolve();
+  const ready = Promise.all([dec(img), dec(deskImg)]);
   Promise.race([ready, new Promise(r => setTimeout(r, 3000))]).then(() => requestAnimationFrame(run));
 })();
 </script>
