@@ -101,9 +101,11 @@ function route(){
   if (['fr','en','ar'].includes(h)){ setLang(h); h = 'accueil'; history.replaceState(null, '', '#accueil'); }
   let page = h.split('-')[0]; if (!PAGES.includes(page)) page = 'accueil';
   if (page !== current){
+    /* on remonte en haut tant que l'ancienne page est encore affichée et libre de défiler */
+    if (page === 'accueil') top0();
     $$('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
     current = page;
-    if (page === 'accueil') toDesk();
+    if (page === 'accueil') toDesk(!!current);
     else root.classList.remove('deskmode');
     if (!h.includes('-')) scrollTo(0, 0);
   } else if (!h.includes('-')) scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
@@ -113,18 +115,50 @@ function route(){
   reveals($(`.page[data-page="${page}"]`));
   solid();
 }
-/* retour au bureau : on remonte tout en haut AVANT de bloquer le défilement (sinon, sur iPhone, l'élan du doigt
-   peut laisser la page coincée plus bas), on vérifie encore juste après, et on remet le bureau dans son état de départ */
-function toDesk(){
-  const top = () => { try { scrollTo({top:0, left:0, behavior:'instant'}); } catch(e){ scrollTo(0, 0); } };
-  top(); root.classList.add('deskmode'); top();
-  const check = () => { if (current === 'accueil' && (scrollY || document.documentElement.scrollTop)){ root.classList.remove('deskmode'); top(); root.classList.add('deskmode'); } };
-  requestAnimationFrame(check); setTimeout(check, 350); setTimeout(check, 900);
-  if (window.__deskReset) window.__deskReset();
+/* ---------- Retour au bureau ----------
+   Le bureau est fixé plein écran et la page n'a plus rien à faire défiler : aucun verrouillage du défilement
+   (c'est lui qui coinçait l'iPhone sur un écran noir). Les boutons « Retour au bureau » rechargent proprement le site
+   directement sur le bureau, sans l'intro ; le geste retour du téléphone passe par le chemin rapide, avec un contrôle. */
+function top0(){ try { scrollTo({top:0, left:0, behavior:'instant'}); } catch(e){ scrollTo(0, 0); } }
+function deskOk(){
+  const d = $('#desk'); if (!d || current !== 'accueil') return true;
+  const r = d.getBoundingClientRect();
+  return r.height > innerHeight * .8 && Math.abs(r.top) < 4 && !(scrollY > 2);
 }
+function hardDesk(){
+  try { sessionStorage.setItem('absDesk', '1'); } catch(e){}
+  try { history.replaceState(null, '', location.pathname + location.search + '#accueil'); } catch(e){}
+  location.reload();
+}
+function goDesk(){
+  let v = document.querySelector('.veil');
+  if (!v){ v = document.createElement('div'); v.className = 'veil'; document.body.appendChild(v); }
+  v.getAnimations && v.getAnimations().forEach(x => x.cancel());
+  v.style.transition = 'opacity .25s ease'; v.style.opacity = '1';
+  setTimeout(hardDesk, 260);
+}
+function toDesk(fromPage){
+  root.classList.add('deskmode'); top0();
+  if (window.__deskReset) window.__deskReset();
+  if (!fromPage) return;
+  /* contrôle : si le bureau n'est pas bien affiché, on recharge une seule fois, proprement */
+  const check = () => {
+    if (current !== 'accueil') return; top0();
+    if (deskOk()) return;
+    let last = 0; try { last = +sessionStorage.getItem('absDeskRetry') || 0; sessionStorage.setItem('absDeskRetry', Date.now()); } catch(e){ return; }
+    if (Date.now() - last > 15000) hardDesk();
+  };
+  setTimeout(check, 450); setTimeout(check, 1200);
+}
+/* tout lien vers le bureau depuis une page intérieure (en-tête, logo, bas de page) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#accueil"]');
+  if (!a || current === 'accueil' || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); goDesk();
+}, true);
 addEventListener('hashchange', route);
 /* retour depuis une autre application (WhatsApp, mail…) : jamais de voile ni de zoom figé */
-addEventListener('pageshow', () => { if (current === 'accueil') toDesk(); });
+addEventListener('pageshow', e => { if (e.persisted && current === 'accueil') toDesk(true); });
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); } });
 
 /* ---------- En-tête et menu ---------- */
@@ -285,6 +319,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
         }));
       };
   }
+  desk.addEventListener('touchmove', e => { if (root.classList.contains('deskmode')) e.preventDefault(); }, {passive:false});
   /* après l'intro : les étiquettes apparaissent */
   window.__deskReady = () => desk.classList.add('ready');
   if (!document.getElementById('i0')) desk.classList.add('ready');
