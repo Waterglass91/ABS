@@ -116,7 +116,7 @@ html.deskmode .footer{display:none}
 .deskimg{object-fit:cover;animation:deskin 1.6s var(--ease) both}
 @keyframes deskin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 .desk::before{content:"";position:absolute;inset:0 0 auto;height:min(26%,240px);z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(9,8,6,.82),rgba(9,8,6,0))}
-.desk::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(12,11,9,.9),rgba(12,11,9,0))}
+.desk::after{content:"";position:absolute;inset:auto 0 0;height:110px;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(12,11,9,.9),rgba(12,11,9,0))}
 /* lumière qui suit l'objet survolé : le reste du bureau s'assombrit */
 .deskdim{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);
   background:radial-gradient(ellipse var(--hw,14%) var(--hh,20%) at var(--hx,50%) var(--hy,50%),rgba(0,0,0,0) 0%,rgba(0,0,0,0) 62%,rgba(6,5,4,.6) 100%)}
@@ -135,15 +135,33 @@ html[lang=ar] .tag{letter-spacing:0;font-size:14px;font-weight:500;padding:8px 1
 .spot:hover .tag i,.spot:focus-visible .tag i,.spot.on .tag i{background:#14110c;animation:none}
 .deskhead{position:absolute;z-index:4;left:0;right:0;top:clamp(80px,9.5vh,104px);text-align:center;pointer-events:none;padding:0 20px;opacity:0;transition:opacity 1.2s var(--ease) .2s;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .desk.ready .deskhead{opacity:1}
+.deskhead .dkk{margin:0 auto 12px;max-width:none;font:600 10.5px/1.5 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.deskhead .dkk i{font-style:normal;margin:0 .5em;opacity:.7}
+.deskfoot{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:14px var(--gutter) calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease) .4s;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.desk.ready .deskfoot{opacity:1}
+.deskfoot p{margin:0;max-width:none;font:600 10.5px/1.4 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}
+.deskfoot .vals{color:var(--gold)}
+.deskfoot .cities b{font-weight:600;color:var(--ink)}
+.deskfoot .cities .sep{color:var(--gold-d);margin:0 .7em}
+.deskfoot i{font-style:normal;margin:0 .45em;color:var(--gold-d)}
 .deskhead h1{font:400 clamp(24px,2.3vw,36px)/1.15 var(--display);letter-spacing:0;max-width:none}
 .deskhead h1 em{color:var(--gold-l)}
 .deskhead p{margin:10px auto 0;max-width:none;font:600 10.5px/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
 html[lang=ar] .deskhead h1{font-weight:700;line-height:1.5}
-html[lang=ar] .deskhead p{letter-spacing:0;font-size:13.5px;font-weight:500}
+html[lang=ar] .deskhead p:not(.dkk){letter-spacing:0;font-size:13.5px;font-weight:500}
+.dkk,.deskfoot p{font-family:'Manrope','Helvetica Neue',system-ui,sans-serif!important}
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .tag{font-size:10px;letter-spacing:.12em;padding:7px 11px 7px 9px;gap:7px}
   .tag i{width:6px;height:6px}
   .deskhead{top:76px}
+  .deskhead .dkk{font-size:9px;letter-spacing:.2em;margin-bottom:6px}
+  .deskhead .dkk span{display:block}
+  .deskhead .dkk i{display:none}
+  .deskfoot{justify-content:center;flex-direction:column;gap:4px;padding-top:10px}
+  .deskfoot p{font-size:9px;letter-spacing:.2em}
+  .deskfoot .cities b,.deskfoot .cities span{display:block;text-align:center}
+  .deskfoot .cities b{margin-bottom:3px}
+  .deskfoot .cities .sep{display:none}
   .deskhead h1{font-size:23px}
   .deskhead p{font-size:9.5px;margin-top:6px}
   .deskdown{display:none}
@@ -553,3 +571,7 @@ html[lang=ar] .manifesto{line-height:1.75}
 .mhint:hover{background:var(--gold);color:#0a0a0a}
 html[lang=ar] .mhint{letter-spacing:0;font-size:15px}
 @media (prefers-reduced-motion:reduce){.mcard{animation:none}}
+
+.valsh{margin-top:clamp(64px,8vw,110px);margin-bottom:0}
+.valsh h2 em{color:var(--gold-l)}
+.values{margin-top:clamp(36px,5vw,60px)}
