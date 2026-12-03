@@ -106,7 +106,8 @@ html[lang=ar] .nav a{letter-spacing:0;font-size:15.5px}
 
 /* ---------- Le bureau : on navigue en choisissant un objet ---------- */
 .desk{position:relative;overflow:hidden;background:#0b0907;isolation:isolate;height:100vh;height:100dvh}
-html.deskmode,html.deskmode body{overflow:hidden;height:100%;overscroll-behavior:none}
+html{background:#0b0907}
+html.deskmode,html.deskmode body{overscroll-behavior:none}
 html.deskmode body{padding-bottom:0}
 html.deskmode .footer{display:none}
 html.deskmode .desk{position:fixed;inset:0;height:auto}
