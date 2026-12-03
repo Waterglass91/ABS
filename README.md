@@ -35,3 +35,6 @@ GitHub Pages publie la racine de la branche `main`. Le fichier `.nojekyll` perme
 ## Formulaire
 
 Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie pas encore de message. Il doit être relié à un service d’envoi ou au back-office pour recevoir les demandes.
+
+- Retour au bureau fiabilisé : la page remonte en haut avant de bloquer le défilement (iPhone), le bureau est fixé plein écran et se remet à zéro (zoom, voile) à chaque retour ; filet de sécurité si un zoom ne se termine pas.
+- Téléphone couché : plus de bandes noires sur les côtés, étiquettes plus petites et toujours visibles sous l'en-tête.
