@@ -159,13 +159,14 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
     const [x0, y0, x1, y1] = SAFE[key].map(v => v / 100);
     const vw = desk.clientWidth, vh = desk.clientHeight;
     const head = $('.deskhead', desk), hd = head ? head.offsetTop + head.offsetHeight + 10 : 0;
+    const foot = $('.deskfoot', desk), fb = foot ? foot.offsetHeight : 0;
     /* l'image couvre la fenêtre, mais les objets restent entre le titre et le bas de l'écran */
     let iw = Math.max(vw, vh * ar);
-    iw = Math.min(iw, vw / (x1 - x0), (vh - hd) * ar / (y1 - y0));
+    iw = Math.min(iw, vw / (x1 - x0), (vh - hd - fb) * ar / (y1 - y0));
     const ih = iw / ar;
     const left = iw >= vw ? Math.min(0, Math.max(vw - iw, vw/2 - iw * (x0 + x1) / 2)) : (vw - iw) / 2;
     let top = ih >= vh ? Math.min(0, Math.max(vh - ih, hd - ih * y0)) : vh - ih;
-    if (top + ih * y1 > vh) top = vh - ih * y1;
+    if (top + ih * y1 > vh - fb) top = vh - fb - ih * y1;
     if (top + ih * y0 < hd) top = hd - ih * y0;
     Object.assign(box.style, {width:`${iw}px`, height:`${ih}px`, left:`${left}px`, top:`${top}px`});
     desk.classList.toggle('band', top > 1);
