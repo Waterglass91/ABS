@@ -123,7 +123,7 @@ html.deskmode .footer{display:none}
 .spots{position:absolute;inset:0;z-index:3}
 .spot{position:absolute;display:block;text-decoration:none;border-radius:18px;-webkit-tap-highlight-color:transparent}
 .spot:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-.tag{position:absolute;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(10,9,7,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(207,184,140,.38);color:var(--ink);font:600 11.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;pointer-events:none;opacity:0;transform:translate(var(--tx,-50%),calc(-50% + 8px));transition:opacity .7s var(--ease),transform .7s var(--ease),background .3s,border-color .3s,color .3s}
+.tag{position:absolute;z-index:5;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(10,9,7,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(207,184,140,.38);color:var(--ink);font:600 11.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;pointer-events:auto;cursor:pointer;opacity:0;transform:translate(var(--tx,-50%),calc(-50% + 8px));transition:opacity .7s var(--ease),transform .7s var(--ease),background .3s,border-color .3s,color .3s}
 html[lang=ar] .tag{letter-spacing:0;font-size:14px;font-weight:500;padding:8px 11px 8px 14px}
 .tag i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 0 rgba(207,184,140,.6);animation:tagpulse 2.8s ease-out infinite}
 @keyframes tagpulse{0%{box-shadow:0 0 0 0 rgba(207,184,140,.55)}70%,100%{box-shadow:0 0 0 9px rgba(207,184,140,0)}}
@@ -176,6 +176,7 @@ html[lang=ar] .deskwhere .k{letter-spacing:0;font-size:13px}
   .deskwhere li,.deskwhere li+li{font-size:10px;letter-spacing:.06em;padding:0;border:0}
   .deskwhere li.home{padding-bottom:6px;border-bottom:1px solid rgba(207,184,140,.6)}
 }
+@media (max-height:500px) and (orientation:landscape){.deskhead{top:12px;left:30%;right:30%}.deskhead .dkk,.deskhead .dkv{display:none}.deskhead h1{font-size:18px}.deskwhere{display:none}}
 /* pendant le zoom, l'image peut déborder du bureau */
 .desk.zooming{overflow:visible;z-index:55}
 /* le voile du passage vers une page */

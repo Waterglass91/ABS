@@ -138,11 +138,11 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   const box = $('#deskbox'), spots = $('#spots'), med = $('#deskmed'), img = $('.deskimg', desk);
   /* [centre x, centre y, largeur, hauteur, étiquette x, étiquette y, alignement] en % de l'image */
   const ITEMS = [
-    {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,35.4,23.7,16.4, 3,37.6,'l']},
+    {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,27.4,23.7,16.4, 3,37.6,'l']},
     {k:'trip',    href:'#services-voyages',    L:[80.6,25.4,27.8,20.4, 80.6,13,'c'],   P:[83.8,27.2,32.4,17.9, 97,37.8,'r']},
-    {k:'house',   href:'#maison',              L:[55.6,36.1,20.3,35.1, 56.5,34,'c'],   P:[30.5,40,45,25.2, 34,46,'c']},
-    {k:'member',  href:'#adhesion',            L:[40.7,42.9,22.4,30.6, 40.7,61,'c'],   P:[51.1,51.9,37.9,28.3, 52,57.6,'c']},
-    {k:'car',     href:'#services-chauffeur',  L:[7.3,56.1,9.4,33, 2.5,76,'l'],        P:[11.2,54.3,17.1,15.8, 3,64,'l']},
+    {k:'house',   href:'#maison',              L:[55.6,36.1,20.3,35.1, 56.5,34,'c'],   P:[31,42,36,18, 34,46,'c']},
+    {k:'member',  href:'#adhesion',            L:[40.7,42.9,22.4,30.6, 40.7,61,'c'],   P:[51.1,51.9,37.9,28.3, 46,57.6,'c']},
+    {k:'car',     href:'#services-chauffeur',  L:[7.3,56.1,9.4,33, 2.5,36.5,'l'],        P:[11.2,54.3,17.1,15.8, 3,64,'l']},
     {k:'sec',     href:'#services-protection', L:[81.6,47.3,24.2,17, 81.6,58.5,'c'],   P:[87.1,49,20.5,21.5, 97,61.5,'r']},
     {k:'hotel',   href:'#services-hotels',     L:[15.8,76.5,13.2,21.3, 15.8,90.5,'c'], P:[15.7,71.6,20.3,9.5, 3,78.6,'l']},
     {k:'vip',     href:'#services-vip',        L:[80.4,72.8,31.7,25.5, 71,88.5,'c'],   P:[79.9,69.4,40.3,15.6, 97,79,'r']},
@@ -150,23 +150,28 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   ];
   const MED = {L:[40.86,39.67,3.69,5.07], P:[52.93,47.37,7.27,4.06]};
   /* zone à garder visible (objets et étiquettes), en % de l'image */
-  const SAFE = {L:[2,11,97.5,93], P:[6,17,98,90]}, AR = {L:1672/941, P:941/1672};
+  const SAFE = {L:[2,10,97.5,93], P:[6,19,98,89]}, AR = {L:1672/941, P:941/1672};
   spots.innerHTML = ITEMS.map(it => `<a class="spot" href="${it.href}" data-k="${it.k}"><span class="tag"><i></i><span data-t="dk.${it.k}">${t('dk.' + it.k)}</span></span></a>`).join('');
   const mq = matchMedia('(max-aspect-ratio: 4/5), (max-width: 760px)');
   /* le bureau remplit toute la fenêtre, sans jamais couper un objet */
   /* le bureau couvre toute la fenêtre, comme une photo plein cadre */
+  try { history.scrollRestoration = 'manual'; } catch(e){}
   function fit(){
     const key = mq.matches ? 'P' : 'L', ar = AR[key];
     const [x0, y0, x1, y1] = SAFE[key].map(v => v / 100);
     const vw = desk.clientWidth, vh = desk.clientHeight;
     const head = $('.deskhead', desk), hd = head ? head.offsetTop + head.offsetHeight + 10 : 0;
-    const iw = Math.max(vw, vh * ar), ih = iw / ar;
-    const clampX = v => Math.min(0, Math.max(vw - iw, v)), clampY = v => Math.min(0, Math.max(vh - ih, v));
+    const hdr = 64;                                   /* hauteur de l'en-tête */
+    let iw = Math.max(vw, vh * ar);
+    /* si les étiquettes ne tiennent pas en hauteur (téléphone couché), on réduit un peu l'image */
+    if (iw / ar * (y1 - y0) > vh - hdr - 8) iw = Math.max(Math.min(iw, (vh - hdr - 8) / (y1 - y0) * ar), vw * .7);
+    const ih = iw / ar;
+    const clampX = v => iw >= vw ? Math.min(0, Math.max(vw - iw, v)) : (vw - iw) / 2;
+    const clampY = v => ih >= vh ? Math.min(0, Math.max(vh - ih, v)) : vh - ih;
     const left = clampX(vw/2 - iw * (x0 + x1) / 2);
-    /* les objets restent si possible sous le titre */
+    /* les objets sous le titre si possible ; sinon, toutes les étiquettes visibles d'abord */
     const wantTop = hd - ih * y0, wantBottom = vh - ih * y1;
-    /* priorité au haut : on ne remonte l'image que d'un peu pour sauver le bas */
-    const top = clampY(Math.min(wantTop, Math.max(wantBottom, wantTop - ih * .03)));
+    const top = clampY(wantTop + ih * y1 <= vh ? wantTop : Math.max(wantBottom, hdr + 8 - ih * y0));
     Object.assign(box.style, {width:`${iw}px`, height:`${ih}px`, left:`${left}px`, top:`${top}px`});
     keepTags();
   }
