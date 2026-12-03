@@ -103,7 +103,8 @@ function route(){
   if (page !== current){
     $$('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
     current = page;
-    root.classList.toggle('deskmode', page === 'accueil');
+    if (page === 'accueil') toDesk();
+    else root.classList.remove('deskmode');
     if (!h.includes('-')) scrollTo(0, 0);
   } else if (!h.includes('-')) scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
   $$('[data-route]').forEach(a => { if (a.dataset.route === page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -112,7 +113,18 @@ function route(){
   reveals($(`.page[data-page="${page}"]`));
   solid();
 }
+/* retour au bureau : on remonte tout en haut AVANT de bloquer le défilement (sinon, sur iPhone, l'élan du doigt
+   peut laisser la page coincée plus bas), on vérifie encore juste après, et on remet le bureau dans son état de départ */
+function toDesk(){
+  const top = () => { try { scrollTo({top:0, left:0, behavior:'instant'}); } catch(e){ scrollTo(0, 0); } };
+  top(); root.classList.add('deskmode'); top();
+  const check = () => { if (current === 'accueil' && (scrollY || document.documentElement.scrollTop)){ root.classList.remove('deskmode'); top(); root.classList.add('deskmode'); } };
+  requestAnimationFrame(check); setTimeout(check, 350); setTimeout(check, 900);
+  if (window.__deskReset) window.__deskReset();
+}
 addEventListener('hashchange', route);
+/* retour depuis une autre application (WhatsApp, mail…) : jamais de voile ni de zoom figé */
+addEventListener('pageshow', () => { if (current === 'accueil') toDesk(); });
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); } });
 
 /* ---------- En-tête et menu ---------- */
@@ -164,7 +176,8 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
     const hdr = 64;                                   /* hauteur de l'en-tête */
     let iw = Math.max(vw, vh * ar);
     /* si les étiquettes ne tiennent pas en hauteur (téléphone couché), on réduit un peu l'image */
-    if (iw / ar * (y1 - y0) > vh - hdr - 8) iw = Math.max(Math.min(iw, (vh - hdr - 8) / (y1 - y0) * ar), vw * .7);
+    /* (jamais plus étroite que l'écran : pas de bandes noires, même téléphone couché) */
+    if (iw / ar * (y1 - y0) > vh - hdr - 8) iw = Math.max(Math.min(iw, (vh - hdr - 8) / (y1 - y0) * ar), vw);
     const ih = iw / ar;
     const clampX = v => iw >= vw ? Math.min(0, Math.max(vw - iw, v)) : (vw - iw) / 2;
     const clampY = v => ih >= vh ? Math.min(0, Math.max(vh - ih, v)) : vh - ih;
@@ -179,12 +192,17 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   function keepTags(){
     const d = desk.getBoundingClientRect();
     $$('.tag', spots).forEach(tag => {
-      tag.style.marginLeft = '0px';
+      tag.style.marginLeft = '0px'; tag.style.marginTop = '0px';
       const r = tag.getBoundingClientRect(), m = 10;
       let dx = 0;
       if (r.left < d.left + m) dx = d.left + m - r.left;
       else if (r.right > d.right - m) dx = d.right - m - r.right;
       tag.style.marginLeft = dx + 'px';
+      /* et en hauteur : ni sous l'en-tête, ni sous le bas de l'écran */
+      const off = desk.classList.contains('ready') ? 0 : 8;   /* avant l'apparition, l'étiquette est 8 px plus bas */
+      const hb = $('#hdr') ? $('#hdr').getBoundingClientRect().bottom : 64;
+      const top = Math.max(d.top + 66, hb + 4), bot = d.bottom - 8, rt = r.top - off, rb = r.bottom - off;
+      tag.style.marginTop = (rt < top ? top - rt : rb > bot ? bot - rb : 0) + 'px';
     });
   }
   function layout(){
@@ -235,9 +253,18 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
     return hits[0] || null;
   }
   /* on plonge vers l'objet, puis la page du service s'ouvre */
-  let veil, busy = false;
+  let veil, busy = false, guard = 0;
+  /* remet le bureau à zéro : zoom annulé, voile retiré, plus aucun clic bloqué */
+  function reset(){
+    clearTimeout(guard); busy = false;
+    box.getAnimations().forEach(x => x.cancel()); box.style.transformOrigin = '';
+    desk.classList.remove('zooming', 'focus'); $$('.spot.on', spots).forEach(x => x.classList.remove('on'));
+    if (veil){ veil.getAnimations().forEach(x => x.cancel()); veil.style.opacity = '0'; }
+  }
+  window.__deskReset = () => { if (!busy) reset(); };
   function zoomTo(a){
     if (busy) return; busy = true;
+    clearTimeout(guard); guard = setTimeout(reset, 2600);   /* filet de sécurité : jamais bloqué plus de 2,6 s */
     light(a);
     const r = a.getBoundingClientRect(), b = box.getBoundingClientRect(), d = desk.getBoundingClientRect();
     const px = r.left + r.width/2, py = r.top + r.height/2;
@@ -254,7 +281,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
         location.hash = a.getAttribute('href');
         requestAnimationFrame(() => requestAnimationFrame(() => {
           veil.animate([{opacity:1},{opacity:0}], {duration:520, easing:'ease-out', fill:'forwards'});
-          box.getAnimations().forEach(x => x.cancel()); desk.classList.remove('zooming'); unlight(a); busy = false;
+          box.getAnimations().forEach(x => x.cancel()); desk.classList.remove('zooming'); unlight(a); clearTimeout(guard); busy = false;
         }));
       };
   }
