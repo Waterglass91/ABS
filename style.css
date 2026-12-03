@@ -178,7 +178,8 @@ html[lang=ar] .deskwhere .k{letter-spacing:0;font-size:13px}
 }
 @media (max-height:500px) and (orientation:landscape){.deskhead{top:12px;left:30%;right:30%}.deskhead .dkk,.deskhead .dkv{display:none}.deskhead h1{font-size:18px}.deskwhere{display:none}}
 /* pendant le zoom, l'image peut déborder du bureau */
-.desk.zooming{overflow:visible;z-index:55}
+.desk.zooming{z-index:55}
+.desk.zooming .deskhead,.desk.zooming .deskwhere{opacity:0;transition:opacity .35s ease}
 /* le voile du passage vers une page */
 .veil{position:fixed;inset:0;z-index:60;background:#0b0907;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.deskimg,.tag i,.deskdown::after{animation:none}}
