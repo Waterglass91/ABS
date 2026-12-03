@@ -111,12 +111,10 @@ html.deskmode body{padding-bottom:0}
 html.deskmode .footer{display:none}
 .deskbox{position:absolute;left:0;top:0;width:100%;aspect-ratio:1672/941;transform-origin:50% 50%;will-change:transform}
 .desk.is-p .deskbox{aspect-ratio:941/1672}
-.desk.band .deskbox picture{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%);mask-image:linear-gradient(180deg,transparent 0,#000 9%)}
 .deskbox picture,.deskimg{display:block;width:100%;height:100%}
 .deskimg{object-fit:cover;animation:deskin 1.6s var(--ease) both}
 @keyframes deskin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 .desk::before{content:"";position:absolute;inset:0 0 auto;height:min(26%,240px);z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(9,8,6,.82),rgba(9,8,6,0))}
-.desk::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(12,11,9,.9),rgba(12,11,9,0))}
 /* lumière qui suit l'objet survolé : le reste du bureau s'assombrit */
 .deskdim{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);
   background:radial-gradient(ellipse var(--hw,14%) var(--hh,20%) at var(--hx,50%) var(--hy,50%),rgba(0,0,0,0) 0%,rgba(0,0,0,0) 62%,rgba(6,5,4,.6) 100%)}
@@ -135,19 +133,48 @@ html[lang=ar] .tag{letter-spacing:0;font-size:14px;font-weight:500;padding:8px 1
 .spot:hover .tag i,.spot:focus-visible .tag i,.spot.on .tag i{background:#14110c;animation:none}
 .deskhead{position:absolute;z-index:4;left:0;right:0;top:clamp(80px,9.5vh,104px);text-align:center;pointer-events:none;padding:0 20px;opacity:0;transition:opacity 1.2s var(--ease) .2s;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .desk.ready .deskhead{opacity:1}
+.deskhead .dkk{margin:0 auto 12px;max-width:none;font:600 10.5px/1.5 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.deskhead .dkk i{font-style:normal;margin:0 .5em;opacity:.7}
+.desk.ready .deskhead .dkv{margin:10px auto 0;max-width:none;font:600 10.5px/1.4 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.deskhead .dkv i{font-style:normal;margin:0 .6em;color:var(--gold-d)}
 .deskhead h1{font:400 clamp(24px,2.3vw,36px)/1.15 var(--display);letter-spacing:0;max-width:none}
 .deskhead h1 em{color:var(--gold-l)}
 .deskhead p{margin:10px auto 0;max-width:none;font:600 10.5px/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
 html[lang=ar] .deskhead h1{font-weight:700;line-height:1.5}
-html[lang=ar] .deskhead p{letter-spacing:0;font-size:13.5px;font-weight:500}
+html[lang=ar] .deskhead p:not(.dkk):not(.dkv){letter-spacing:0;font-size:13.5px;font-weight:500}
+.dkk,.dkv{font-family:'Manrope','Helvetica Neue',system-ui,sans-serif!important}
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .tag{font-size:10px;letter-spacing:.12em;padding:7px 11px 7px 9px;gap:7px}
   .tag i{width:6px;height:6px}
   .deskhead{top:76px}
-  .deskhead h1{font-size:23px}
-  .deskhead p{font-size:9.5px;margin-top:6px}
+  .deskhead .dkk{font-size:9px;letter-spacing:.2em;margin-bottom:6px}
+  .deskhead .dkk span{display:block}
+  .deskhead .dkv{font-size:9px;letter-spacing:.24em;margin-top:6px}
+  .deskhead .dkk i{display:none}
+  .deskhead h1{font-size:22px}
+  .deskhead p:not(.dkk):not(.dkv){font-size:9.5px;margin-top:6px}
+  .deskhead{top:70px}
   .deskdown{display:none}
-  .desk::after{height:70px}
+}
+@media (max-height:700px) and (max-width:760px){.deskhead .dkv{display:none}}
+/* villes, posées dans le coin du bureau, sur le bois, sans bandeau */
+.deskwhere{position:absolute;z-index:4;right:clamp(20px,3vw,48px);bottom:clamp(16px,3vh,30px);display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease) .5s;white-space:nowrap}
+.deskwhere::before{content:"";position:absolute;inset:-40% -10% -30%;z-index:-1;background:radial-gradient(closest-side,rgba(8,6,4,.5),rgba(8,6,4,0));filter:blur(4px)}
+.desk.ready .deskwhere{opacity:1}
+.deskwhere .k{font:600 10px/1.3 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+html[lang=ar] .deskwhere .k{letter-spacing:0;font-size:13px}
+.deskwhere ul{list-style:none;padding:0;margin:0;display:flex;align-items:center}
+.deskwhere li{font:400 clamp(14px,1.2vw,19px)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:0 clamp(10px,1.2vw,18px);text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.6)}
+.deskwhere li:last-child{padding-right:0}
+.deskwhere li+li{border-left:1px solid rgba(207,184,140,.7)}
+.deskwhere li.home{color:var(--gold-l)}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .deskwhere{right:10px;bottom:calc(14px + env(safe-area-inset-bottom));gap:0}
+  .deskwhere .k{display:none}
+  .deskwhere ul{flex-direction:column;align-items:flex-end;gap:7px}
+  .deskwhere ul{gap:6px}
+  .deskwhere li,.deskwhere li+li{font-size:10px;letter-spacing:.06em;padding:0;border:0}
+  .deskwhere li.home{padding-bottom:6px;border-bottom:1px solid rgba(207,184,140,.6)}
 }
 /* pendant le zoom, l'image peut déborder du bureau */
 .desk.zooming{overflow:visible;z-index:55}
@@ -553,3 +580,15 @@ html[lang=ar] .manifesto{line-height:1.75}
 .mhint:hover{background:var(--gold);color:#0a0a0a}
 html[lang=ar] .mhint{letter-spacing:0;font-size:15px}
 @media (prefers-reduced-motion:reduce){.mcard{animation:none}}
+
+.valsh{margin-top:clamp(64px,8vw,110px);margin-bottom:0}
+.valsh h2 em{color:var(--gold-l)}
+.values{margin-top:clamp(36px,5vw,60px)}
+.where{margin-top:clamp(64px,8vw,110px);padding:clamp(36px,4vw,56px) 0;border-block:1px solid var(--line2);text-align:center}
+.where .kicker::before{display:none}
+.wlist{list-style:none;padding:0;margin:6px 0 18px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 0}
+.wlist li{font:400 clamp(20px,2vw,30px)/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:0 clamp(14px,2.4vw,36px);color:var(--ink2)}
+.wlist li+li{border-inline-start:1px solid var(--gold-d)}
+.wlist li.home{color:var(--gold-l)}
+.where p{margin:0 auto;color:var(--ink3);font-size:15.5px;max-width:52ch}
+@media (max-width:620px){.wlist{gap:8px 20px}.wlist li,.wlist li+li{font-size:18px;padding:0;border:0}.wlist li.home{flex-basis:100%;font-size:26px;margin-bottom:4px}}
