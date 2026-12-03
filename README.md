@@ -13,6 +13,7 @@ Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#
 - **Services** : six services détaillés, puis shopping, art et investissements.
 - **Adhésion** : trois formules (Access 1 200 £ par an, Signature 249 £ par mois, Black Card 499 £ par mois ; annuel prépayé avec deux mois offerts), comparatif, carte Black Card que l'on fait tourner, privilèges, cercle familial (Black Card). Une formule choisie pré-remplit le formulaire de contact.
 - **La maison** : manifeste, « Basés à Manchester » et les villes (London, Paris, Dubai, Miami), valeurs (Discretion, Excellence, Wellness), pourquoi ABS, fondateur (Abdoulaye), engagements, méthode, partenaires, brochures 2025.
+- **Langues** : anglais par défaut, puis français et arabe (sélecteur EN · FR · عربي).
 - **Contact** : formulaire de premier contact (besoin, date et lieu, coordonnées), WhatsApp et téléphone.
 
 Contact français sur la version française ; contact britannique sur les versions anglaise et arabe.

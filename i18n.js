@@ -60,3 +60,7 @@ Object.assign(I18N.ar, {"eg.4t": "مقرّنا في مانشستر", "eg.4p": "�
 Object.assign(I18N.fr, {"wh.kicker": "Basés à Manchester", "wh.p": "Et une assistance privée partout dans le monde, où que vos déplacements vous mènent."});
 Object.assign(I18N.en, {"wh.kicker": "Based in Manchester", "wh.p": "And private assistance anywhere in the world, wherever your travels take you."});
 Object.assign(I18N.ar, {"wh.kicker": "مقرّنا في مانشستر", "wh.p": "ومساعدة خاصة في أي مكان في العالم، أينما قادتكم أسفاركم."});
+/* Deux numéros : Royaume-Uni et France */
+Object.assign(I18N.fr, {"ph.uk": "Royaume-Uni", "ph.fr": "France"});
+Object.assign(I18N.en, {"ph.uk": "United Kingdom", "ph.fr": "France"});
+Object.assign(I18N.ar, {"ph.uk": "المملكة المتحدة", "ph.fr": "فرنسا"});
