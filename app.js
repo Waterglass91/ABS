@@ -239,11 +239,14 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   function zoomTo(a){
     if (busy) return; busy = true;
     light(a);
-    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect(), d = desk.getBoundingClientRect();
     const px = r.left + r.width/2, py = r.top + r.height/2;
-    const s = Math.min(3, Math.max(1.8, Math.min(innerWidth / r.width, innerHeight / r.height) * .55));
-    box.style.transformOrigin = `${px - b.left}px ${py - b.top}px`; desk.classList.add('zooming');
-    const tx = innerWidth/2 - px, ty = innerHeight/2 - py;
+    const s = Math.min(3, Math.max(1.8, Math.min(d.width / r.width, d.height / r.height) * .55));
+    /* on vise le centre de l'objet, mais l'image agrandie couvre toujours tout l'écran : jamais de bord noir */
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const tx = clamp(d.left + d.width/2 - b.left - s * (px - b.left), d.right - b.left - s * b.width, d.left - b.left);
+    const ty = clamp(d.top + d.height/2 - b.top - s * (py - b.top), d.bottom - b.top - s * b.height, d.top - b.top);
+    box.style.transformOrigin = '0 0'; desk.classList.add('zooming');
     box.animate([{transform:'none'},{transform:`translate(${tx}px,${ty}px) scale(${s})`}], {duration:1000, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'});
     if (!veil){ veil = document.createElement('div'); veil.className = 'veil'; document.body.appendChild(veil); }
     veil.animate([{opacity:0},{opacity:1}], {duration:420, delay:700, easing:'ease-in', fill:'forwards'})
