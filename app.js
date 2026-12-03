@@ -5,7 +5,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
-let lang = root.lang || 'fr';
+let lang = root.lang || 'en';
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -140,7 +140,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   const ITEMS = [
     {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,35.4,23.7,16.4, 3,37.6,'l']},
     {k:'trip',    href:'#services-voyages',    L:[80.6,25.4,27.8,20.4, 80.6,13,'c'],   P:[83.8,27.2,32.4,17.9, 97,37.8,'r']},
-    {k:'house',   href:'#maison',              L:[55.6,36.1,20.3,35.1, 56.5,34,'c'],   P:[30.5,40,45,25.2, 28,40.5,'c']},
+    {k:'house',   href:'#maison',              L:[55.6,36.1,20.3,35.1, 56.5,34,'c'],   P:[30.5,40,45,25.2, 34,46,'c']},
     {k:'member',  href:'#adhesion',            L:[40.7,42.9,22.4,30.6, 40.7,61,'c'],   P:[51.1,51.9,37.9,28.3, 52,57.6,'c']},
     {k:'car',     href:'#services-chauffeur',  L:[7.3,56.1,9.4,33, 2.5,76,'l'],        P:[11.2,54.3,17.1,15.8, 3,64,'l']},
     {k:'sec',     href:'#services-protection', L:[81.6,47.3,24.2,17, 81.6,58.5,'c'],   P:[87.1,49,20.5,21.5, 97,61.5,'r']},
