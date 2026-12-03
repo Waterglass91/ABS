@@ -139,7 +139,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   /* [centre x, centre y, largeur, hauteur, étiquette x, étiquette y, alignement] en % de l'image */
   const ITEMS = [
     {k:'house',   href:'#maison',              L:[55.6,36.1,20.3,35.1, 56.5,34,'c'],   P:[31,42,36,18, 34,46,'c']},
-    {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,27.4,23.7,16.4, 3,37.6,'l']},
+    {k:'jet',     href:'#services-jet',        L:[19.3,37.9,13.2,30.3, 19.3,55,'c'],   P:[12.4,27.4,23.7,16.4, 13,24,'c']},
     {k:'trip',    href:'#services-voyages',    L:[80.6,25.4,27.8,20.4, 80.6,13,'c'],   P:[83.8,27.2,32.4,17.9, 97,37.8,'r']},
     {k:'member',  href:'#adhesion',            L:[40.7,42.9,22.4,30.6, 40.7,61,'c'],   P:[51.1,51.9,37.9,28.3, 46,57.6,'c']},
     {k:'car',     href:'#services-chauffeur',  L:[7.3,56.1,9.4,33, 2.5,36.5,'l'],        P:[11.2,54.3,17.1,15.8, 3,64,'l']},
