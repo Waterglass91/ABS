@@ -38,3 +38,4 @@ Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie p
 
 - Retour au bureau fiabilisé : la page remonte en haut avant de bloquer le défilement (iPhone), le bureau est fixé plein écran et se remet à zéro (zoom, voile) à chaque retour ; filet de sécurité si un zoom ne se termine pas.
 - Téléphone couché : plus de bandes noires sur les côtés, étiquettes plus petites et toujours visibles sous l'en-tête.
+- Bouton « Retour au bureau » en bas de chaque page (au-dessus du pied de page) : sur iPhone, quand on a fait défiler la page, Safari réduit sa barre et le premier appui en haut de l'écran sert à la rouvrir, ce qui empêchait le bouton de l'en-tête de répondre.
