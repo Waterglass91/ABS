@@ -25,7 +25,6 @@ function applyTexts(){
   if (window.__cardLang) window.__cardLang(lang);
   $$('[data-phone]').forEach(el => { el.href = 'tel:' + ph.tel; el.setAttribute('aria-label', t('ph.call') + ' ' + ph.txt); const s = el.querySelector('span'); if (s) s.textContent = ph.txt; });
   $$('[data-wa]').forEach(el => { el.href = 'https://wa.me/' + ph.wa; });
-  $$('[data-brochure]').forEach(el => { el.href = `documents/abs-vip-consulting-${lang === 'fr' ? 'fr' : 'en'}-2025.pdf`; });
 }
 function setLang(l){
   if (!['fr','en','ar'].includes(l)) return;

@@ -467,15 +467,6 @@ html[lang=ar] .manifesto{line-height:1.75}
 @media (max-width:800px){.values{grid-template-columns:1fr}}
 
 /* ---------- Brochures ---------- */
-.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-@media (max-width:860px){.bgrid{grid-template-columns:1fr}}
-.bcard{display:grid;grid-template-columns:100px minmax(0,1fr);gap:24px;align-items:start;border:1px solid var(--line2);padding:26px;background:var(--bg2)}
-.bcard img{width:100px;border:1px solid var(--line)}
-.blang{display:block;font:600 11px/1 var(--body);letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
-.bcard p{margin-top:8px;font-size:15px}
-.bact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:20px}
-.bact .btn{min-height:46px;padding:0 20px}
-.bact .link::after{content:"↓"}
 
 /* ---------- Contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);gap:clamp(36px,5vw,80px);align-items:start}
