@@ -6,7 +6,7 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'journal')
 INDEX = 'journal/'
-NEED = {'jet': 'jet', 'chauffeur': 'car', 'hotels': 'hotel', 'voyages': 'trip', 'protection': 'sec', 'vip': 'vip', 'member': 'member'}
+NEED = {'relocation': 'move', 'jet': 'jet', 'chauffeur': 'car', 'hotels': 'hotel', 'voyages': 'trip', 'protection': 'sec', 'vip': 'vip', 'member': 'member'}
 
 def h(s):
     return html.escape(s, quote=True)
@@ -34,7 +34,8 @@ def load():
             'services': [x.strip() for x in meta.get('services', '').split(',') if x.strip()],
             'html': markdown.markdown(body, extensions=['extra', 'sane_lists']),
             'minutes': max(3, round(words / 220)), 'path': INDEX + meta['slug'] + '/', 'order': int(meta.get('order', 99)),
-            'alt': meta.get('alt', ''), 'keyword': meta.get('keyword', ''), 'faq': faq,
+            'alt': meta.get('alt', ''), 'keyword': meta.get('keyword', ''), 'faq': faq, 'cta': meta.get('cta', 'Make a request'),
+            **{f'{f}_{x}': meta[f'{f}_{x}'] for f in ('title', 'desc', 'kicker') for x in ('fr', 'ar') if f'{f}_{x}' in meta},
         })
     posts.sort(key=lambda p: (p['order'], p['slug']))
     return posts
@@ -55,7 +56,7 @@ def card(p, eager=False):
 def build_all(G):
     posts = G.POSTS
     SITE = G.C.SITE
-    org = {'@id': SITE + '/#org', '@type': 'ProfessionalService', 'name': 'ABS VIP Consulting'}
+    org = {'@id': SITE + '/#org', '@type': 'Organization', 'name': 'ABS VIP Consulting'}
     # page d'accueil du Journal
     lst = ''.join(card(p, n < 2) for n, p in enumerate(posts))
     idx_html = f'''
@@ -78,7 +79,7 @@ def build_all(G):
     for p in posts:
         need = NEED.get(p['services'][0], 'other') if p['services'] else 'other'
         more = ''.join(card(q) for q in posts if q is not p)[:]
-        related_svc = ''.join(f'<a href="{G.url(None, "en", k)}">{h(G.SV["en"][G.MAIN[[s["k"] for s in G.C.SERVICES].index(k)][0]]["title"])}</a>' for k in p['services'] if k in G.SVC_BY_K)
+        related_svc = ''.join(f'<a href="{G.url(None, "en", k)}">{h(G.stext("en", k)["title"])}</a>' for k in p['services'] if k in G.SVC_BY_K)
         art = f'''
   <article class="post">
     <header class="phead post-h">
@@ -95,7 +96,7 @@ def build_all(G):
     <aside class="wrap narrow post-cta">
       <p class="h3">Planning something similar?</p>
       <p>Tell us what you need, where and when. One coordinator takes it from there.</p>
-      <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="{need}">Make a request</a><a class="btn btn-line" data-wa href="https://wa.me/447490900900" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="{need}">{h(p['cta'])}</a><a class="btn btn-line" data-wa href="https://wa.me/447490900900" target="_blank" rel="noopener">WhatsApp</a></div>
       {f'<nav class="index">{related_svc}</nav>' if related_svc else ''}
     </aside>
   </article>

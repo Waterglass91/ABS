@@ -10,6 +10,12 @@ alt: Rear cabin of a chauffeur-driven luxury car at night, arranged by a lifesty
 image: chauffeur
 services: member, voyages, hotels
 order: 4
+kicker_fr: Lifestyle management
+title_fr: Que fait un lifestyle manager ? La conciergerie de luxe expliquée
+desc_fr: Ce que couvrent vraiment un lifestyle manager et une conciergerie de luxe, en quoi ils diffèrent d’un assistant personnel, et ce qu’ils coûtent.
+kicker_ar: إدارة نمط الحياة
+title_ar: ماذا يفعل مدير نمط الحياة؟ شرح خدمات الكونسيرج الفاخرة
+desc_ar: ما يغطيه فعلًا مدير نمط الحياة والكونسيرج الفاخر، وكيف يختلفان عن المساعد الشخصي، وكم يكلفان.
 ---
 "**Lifestyle manager**" is one of those job titles everyone has heard and few people can define. Is it a concierge? A personal assistant? A travel agent with a better phone? In practice, it is a little of each, with one difference that matters: a lifestyle manager takes responsibility for the result, not just the request.
 

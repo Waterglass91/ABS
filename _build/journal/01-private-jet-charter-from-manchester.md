@@ -10,6 +10,12 @@ alt: Private jet with its stairs down at sunset, ready for a private jet charter
 image: jet
 services: jet, chauffeur
 order: 1
+kicker_fr: Aviation privée
+title_fr: Location de jet privé depuis Manchester : fonctionnement, prix et réservation
+desc_fr: Choisir l’appareil, comprendre le prix, les vols à vide, les formalités et le jour du vol, pour un jet privé au départ de Manchester.
+kicker_ar: الطيران الخاص
+title_ar: استئجار طائرة خاصة من مانشستر: كيف يتم وما التكلفة وكيف تحجزون
+desc_ar: اختيار الطائرة وفهم السعر ورحلات العودة الفارغة والإجراءات ويوم الرحلة، لطائرة خاصة تنطلق من مانشستر.
 ---
 **Private jet charter from Manchester** is less about luxury than about time. No check-in queue, no connection, no waiting at a baggage carousel, and a departure time that follows your day instead of an airline timetable. For the trips our clients take most often, an away match in Europe, a weekend in the south of France, a meeting in London that cannot overrun or a family holiday with too much luggage, chartering a private jet from Manchester often turns a full travel day into a couple of hours.
 

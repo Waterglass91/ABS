@@ -139,11 +139,12 @@ html[lang=ar] .tag{letter-spacing:0;font-size:14px;font-weight:500;padding:8px 1
 .deskhead .dkk i{font-style:normal;margin:0 .5em;opacity:.7}
 .desk.ready .deskhead .dkv{margin:10px auto 0;max-width:none;font:600 10.5px/1.4 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .deskhead .dkv i{font-style:normal;margin:0 .6em;color:var(--gold-d)}
-.deskhead h1{font:400 clamp(24px,2.3vw,36px)/1.15 var(--display);letter-spacing:0;max-width:none}
-.deskhead h1 em{color:var(--gold-l)}
+.deskhead .dkh{margin:0;font:400 clamp(24px,2.3vw,36px)/1.15 var(--display)!important;letter-spacing:0!important;text-transform:none!important;max-width:none;color:var(--ink)}
+.deskhead .dkh em{color:var(--gold-l)}
 .deskhead p{margin:10px auto 0;max-width:none;font:600 10.5px/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
-html[lang=ar] .deskhead h1{font-weight:700;line-height:1.5}
-html[lang=ar] .deskhead p:not(.dkk):not(.dkv){letter-spacing:0;font-size:13.5px;font-weight:500}
+html[lang=ar] .deskhead .dkh{font-weight:700;line-height:1.5}
+html[lang=ar] .deskhead .dkk{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;letter-spacing:0;font-size:12.5px;text-transform:none}
+html[lang=ar] .deskhead p:not(.dkk):not(.dkv):not(.dkh){letter-spacing:0;font-size:13.5px;font-weight:500}
 .dkk,.dkv{font-family:'Manrope','Helvetica Neue',system-ui,sans-serif!important}
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .tag{font-size:10px;letter-spacing:.12em;padding:7px 11px 7px 9px;gap:7px}
@@ -153,8 +154,8 @@ html[lang=ar] .deskhead p:not(.dkk):not(.dkv){letter-spacing:0;font-size:13.5px;
   .deskhead .dkk span{display:block}
   .deskhead .dkv{font-size:9px;letter-spacing:.24em;margin-top:6px}
   .deskhead .dkk i{display:none}
-  .deskhead h1{font-size:22px}
-  .deskhead p:not(.dkk):not(.dkv){font-size:9.5px;margin-top:6px}
+  .deskhead .dkh{font-size:22px}
+  .deskhead p:not(.dkk):not(.dkv):not(.dkh){font-size:9.5px;margin-top:6px}
   .deskhead{top:70px}
   .deskdown{display:none}
 }
@@ -178,7 +179,7 @@ html[lang=ar] .deskwhere .k{letter-spacing:0;font-size:13px}
   .deskwhere li,.deskwhere li+li{font-size:10px;letter-spacing:.06em;padding:0;border:0}
   .deskwhere li.home{padding-bottom:6px;border-bottom:1px solid rgba(207,184,140,.6)}
 }
-@media (max-height:500px) and (orientation:landscape){.deskhead{top:12px;left:30%;right:30%}.deskhead .dkk,.deskhead .dkv{display:none}.deskhead h1{font-size:18px}.deskwhere{display:none}.tag{font-size:9.5px;padding:6px 10px 6px 8px;gap:7px;letter-spacing:.12em}}
+@media (max-height:500px) and (orientation:landscape){.deskhead{top:12px;left:30%;right:30%}.deskhead .dkk,.deskhead .dkv{display:none}.deskhead .dkh{font-size:18px}.deskwhere{display:none}.tag{font-size:9.5px;padding:6px 10px 6px 8px;gap:7px;letter-spacing:.12em}}
 /* pendant le zoom, l'image peut déborder du bureau */
 .desk.zooming{z-index:55}
 .desk.zooming .deskhead,.desk.zooming .deskwhere{opacity:0;transition:opacity .35s ease}
@@ -650,3 +651,31 @@ html[lang=ar] .mhint{letter-spacing:0;font-size:15px}
 .post-cta .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .post-cta .index{margin-top:26px}
 .others.jl .kicker{margin-bottom:10px}
+
+/* formulaire : envoi direct par WhatsApp ou e-mail */
+.form .fb{display:none}
+.form.fallback .steps-form{display:none}
+.form.fallback .fb{display:block;border:1px solid var(--gold-d);padding:clamp(26px,4vw,44px)}
+.form .fb p{color:var(--ink2);margin-top:12px}
+.form .fb .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.form .fb .link{margin-top:22px;background:none;border:0;padding:0;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+
+/* lien Journal dans l'en-tête */
+.hjournal{font:600 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:10px 4px}
+.hjournal:hover{color:var(--gold)}
+html[lang=ar] .hjournal{letter-spacing:0;font-size:13px}
+@media (max-width:560px){body:not([data-page=accueil]) .hjournal{display:none}.hjournal{margin-inline-end:8px;font-size:10px;letter-spacing:.16em}}
+
+/* page installation : étapes et conditions */
+.msteps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,2.4vw,34px);counter-reset:none}
+@media (max-width:1100px){.msteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.msteps{grid-template-columns:1fr}}
+.msteps li{border-top:1px solid var(--gold-d);padding-top:22px}
+.msteps b{display:block;font:400 34px/1 var(--display);color:var(--gold);margin-bottom:14px}
+.msteps h3{font:400 24px/1.2 var(--display);color:var(--ink)}
+.msteps p{color:var(--ink2);margin-top:10px;font-size:16px}
+.terms{margin-top:clamp(44px,5vw,70px);max-width:760px;border:1px solid var(--gold-d);padding:clamp(26px,4vw,44px)}
+.terms h3{font:400 clamp(26px,2.4vw,34px)/1.15 var(--display)}
+.terms p{color:var(--ink2);margin-top:12px}
+.terms .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}

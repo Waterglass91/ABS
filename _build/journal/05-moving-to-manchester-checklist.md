@@ -8,8 +8,15 @@ keyword: footballer relocation Manchester
 desc: Moving to Manchester for a new club? Where footballers live, luxury rentals, cars and driving licence, schools, privacy and security in the first weeks.
 alt: Terrace of a luxury private villa with an infinity pool at night, a home for a relocating footballer
 image: villa
-services: hotels, chauffeur, protection
+services: relocation, hotels, chauffeur, protection
 order: 5
+kicker_fr: Installation
+title_fr: Footballeur à Manchester : où vivre et la liste du premier mois
+desc_fr: Quartiers, logement, voitures et permis de conduire, écoles, vie privée et sécurité : tout ce qu’il faut régler en arrivant à Manchester.
+kicker_ar: الانتقال
+title_ar: لاعب كرة قدم في مانشستر: أين تسكنون وقائمة الشهر الأول
+desc_ar: الأحياء والسكن والسيارات ورخصة القيادة والمدارس والخصوصية والأمن: كل ما يجب ترتيبه عند الوصول إلى مانشستر.
+cta: Plan my move to Manchester
 ---
 A transfer happens in days. Settling in takes months. While you meet a new squad and learn a new system, your family is discovering a new city, a new climate and often a new language. For a **footballer relocating to Manchester**, the first four weeks set the tone for everything that follows.
 
@@ -89,8 +96,8 @@ As soon as the transfer is confirmed. Independent and international schools have
 
 ### Can a concierge handle the whole relocation?
 
-Yes. A concierge coordinates temporary housing, viewings, cars, chauffeurs, school visits, staff and security, so that the player can focus on football and the family settles in faster. Read [what a lifestyle manager does](journal/what-does-a-lifestyle-manager-do/).
+Yes. A concierge coordinates temporary housing, viewings, cars, chauffeurs, school visits, staff and security, so that the player can focus on football and the family settles in faster. See how our [footballer relocation service](services/footballer-relocation/) works.
 
 ## Relocate to Manchester with ABS VIP Consulting
 
-ABS VIP Consulting is based in Manchester. Give us your arrival date, the size of your family and your priorities. We arrange the temporary home, the cars, the viewings, the school visits and everything in between, so that you can focus on the pitch while your family settles in properly. [Contact us](contact/) as soon as the transfer is confirmed.
+ABS VIP Consulting is based in Manchester. Give us your arrival date, the size of your family and your priorities. Our [footballer relocation service](services/footballer-relocation/) arranges the temporary home, the cars, the viewings, the school visits and everything in between, so that you can focus on the pitch while your family settles in properly. [Plan your move to Manchester](contact/?need=move) as soon as the transfer is confirmed. Once you are settled, a [concierge membership](membership/) keeps the same coordinator by your side.

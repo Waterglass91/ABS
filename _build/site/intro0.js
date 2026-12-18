@@ -12,6 +12,18 @@
     root.remove();
   }
   function reveal(){ if (typeof window.__siteIntro === 'function') window.__siteIntro(true); }
+  /* intro facultative : un appui sur « Passer » (ou Échap) ouvre directement le bureau */
+  const skipBtn = document.getElementById('i0-skip');
+  const lab = {fr:'Passer', ar:'تخطٍّ'}[document.documentElement.lang]; if (lab && skipBtn) skipBtn.textContent = lab;
+  function skipNow(){
+    if (done) return;
+    root.getAnimations({subtree:true}).forEach(x => x.cancel());
+    root.style.transition = 'opacity .35s ease'; root.style.opacity = 0;
+    reveal(); if (window.__deskReady) window.__deskReady();
+    setTimeout(finish, 360);
+  }
+  if (skipBtn) skipBtn.addEventListener('click', skipNow);
+  addEventListener('keydown', e => { if (e.key === 'Escape') skipNow(); });
   function run(){
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !root.animate){
       medal.style.opacity = 1; medal.style.transform = 'none'; wm.style.opacity = 1; wm.style.letterSpacing = '.5em';

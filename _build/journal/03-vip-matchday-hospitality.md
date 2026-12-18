@@ -10,6 +10,12 @@ alt: Football stadium at night seen from a private VIP hospitality box with loun
 image: stade
 services: vip, chauffeur, protection
 order: 3
+kicker_fr: Événements et accès VIP
+title_fr: Hospitalité VIP au football : préparer le jour de match idéal
+desc_fr: Loge ou salon, réservation, horaires, transport et sécurité : comment réussir un grand match de Premier League ou de Ligue des champions.
+kicker_ar: الفعاليات ودخول كبار الشخصيات
+title_ar: ضيافة كبار الشخصيات في كرة القدم: كيف تخططون ليوم مباراة مثالي
+desc_ar: مقصورة أو صالة، الحجز، المواعيد، التنقل والأمن: كيف تنجحون يوم مباراة كبرى في الدوري الإنجليزي أو دوري الأبطال.
 ---
 A big football match is one of the few occasions where everything happens at once: tens of thousands of people arriving at the same time, roads closing, phones losing signal, and a kick-off that will not wait for anyone. **VIP football hospitality** makes the day comfortable. Planning makes it work.
 

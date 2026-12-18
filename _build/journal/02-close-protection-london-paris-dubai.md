@@ -10,6 +10,12 @@ alt: Close protection officer waiting beside a car outside a luxury hotel in Lon
 image: protection
 services: protection, chauffeur
 order: 2
+kicker_fr: Sécurité
+title_fr: Protection rapprochée à Londres, Paris et Dubaï : bien choisir son garde du corps
+desc_fr: Agréments, évaluation des risques, discrétion et questions à poser avant de confier votre sécurité ou celle de votre famille.
+kicker_ar: الأمن
+title_ar: الحماية الشخصية في لندن وباريس ودبي: كيف تختارون حارسًا شخصيًا موثوقًا
+desc_ar: التراخيص وتقييم المخاطر والتكتم والأسئلة التي يجب طرحها قبل أن تعهدوا بأمنكم أو بأمن عائلتكم.
 ---
 Good **close protection** is mostly invisible. The officer you barely notice in a hotel lobby has usually already walked the route, checked the exits, spoken to the venue and agreed with the driver where the car will wait. Whether you need a bodyguard in London for a single evening or an executive protection team for a week in Paris or Dubai, the quality of a security detail shows long before anything happens: in how it plans, and in how little it disturbs your day.
 

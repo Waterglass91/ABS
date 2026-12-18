@@ -16,6 +16,9 @@ Chaque page a sa propre adresse, dans chaque langue, avec ses textes écrits dan
 | Adhésion | `/membership/` | `/fr/adhesion/` | `/ar/membership/` |
 | La maison | `/about/` | `/fr/la-maison/` | `/ar/about/` |
 | Contact | `/contact/` | `/fr/contact/` | `/ar/contact/` |
+| Installation des footballeurs | `/services/footballer-relocation/` | `/fr/services/installation-footballeurs/` | `/ar/services/footballer-relocation/` |
+| Confidentialité | `/privacy/` | `/fr/confidentialite/` | `/ar/privacy/` |
+| Mentions légales | `/legal-notice/` | `/fr/mentions-legales/` | `/ar/legal-notice/` |
 | Journal (blog, anglais) | `/journal/` et un dossier par article | | |
 
 Les anciennes adresses en `#` (`#services-jet`, `#maison`…) renvoient vers les nouvelles pages.
@@ -70,6 +73,9 @@ GitHub Pages publie la racine de la branche `main`. Le fichier `.nojekyll` perme
 
 ## Formulaire
 
+**Pour activer l'envoi :** créer une clé gratuite sur web3forms.com avec l'adresse qui doit recevoir les demandes, la coller dans `FORM_KEY` (`_build/content.py`) et relancer le générateur. Sans clé, ou si l'envoi échoue, le formulaire ne prétend jamais avoir envoyé : il propose d'envoyer la demande, déjà rédigée, par WhatsApp ou par e-mail.
+
+
 Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie pas encore de message. Il doit être relié à un service d’envoi ou au back-office pour recevoir les demandes.
 
 
@@ -79,3 +85,4 @@ Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie p
 - Nouvelle photo d'Abdoulaye (jet privé) dans La maison : img/abdoulaye-jet.webp, recadrée sur lui en format portrait sur ordinateur, entière sur téléphone.
 - Passage en vraies pages pour le référencement : une adresse par page et par langue (35 pages), une page par service, titres et descriptions Google, plan du site, données structurées, aperçus de partage, et le Journal (blog en anglais, 5 premiers articles à faire valider par Abdoulaye). Le bureau, le zoom, l'intro et le design ne changent pas.
 - Articles du Journal réécrits autour d'un mot-clé chacun (titres, intertitres, FAQ, liens vers les services, 1 050 à 1 450 mots), descriptions des photos pour Google.
+- Recommandations de l'audit SEO du 18/12/2026 : accueil avec titre « Luxury concierge & lifestyle management in Manchester » (3 langues) et titre Google « Luxury Concierge in Manchester », lien Journal dans l'en-tête, intro avec bouton « Passer », langue de l'adresse prioritaire (plus de redirection), paragraphe « À Manchester » sur les 6 services, page « Installation des footballeurs à Manchester » et choix « Installation » dans le formulaire, résumés du Journal traduits (FR/AR), pages Confidentialité et Mentions légales, données Organization au lieu de ProfessionalService, formulaire honnête (envoi réel avec clé Web3Forms, sinon WhatsApp / e-mail pré-remplis).
