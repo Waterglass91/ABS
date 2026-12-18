@@ -9,7 +9,7 @@ let lang = root.lang || 'en';
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const NEEDS = ['jet','car','hotel','trip','sec','vip','shop','art','inv','member','other'];
+const NEEDS = ['jet','car','hotel','trip','sec','vip','move','shop','art','inv','member','other'];
 let needs = new Set();
 let presetMsg = '';
 
@@ -20,8 +20,7 @@ function applyDynamic(){
   $$('[data-phone]').forEach(el => { el.href = 'tel:' + ph.tel; el.setAttribute('aria-label', t('ph.call') + ' ' + ph.txt); const s = el.querySelector('span'); if (s) s.textContent = ph.txt; });
   $$('[data-wa]').forEach(el => { el.href = 'https://wa.me/' + ph.wa; });
 }
-/* changer de langue = ouvrir la même page dans l'autre langue */
-$$('.lang a[hreflang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('abs-lang', a.getAttribute('hreflang')); } catch(e){} }));
+/* changer de langue = ouvrir la même page dans l'autre langue (de simples liens, rien n'est mémorisé) */
 
 /* ---------- Formulaire de premier contact ---------- */
 const form = $('#form');
@@ -51,11 +50,53 @@ if (form){
     mark('#g-mail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-mail').value.trim()));
     mark('#g-consent', $('#f-consent').checked);
     if (bad.length){ const el = $(bad[0]); el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'}); const f = $('input, button', el); if (f) f.focus({preventScroll:true}); return; }
-    /* prototype : la demande n'est pas encore envoyée à un serveur */
+    if ($('#f-bot').checked) return;   /* robot */
+    sendRequest();
+  });
+  $('#fb-back').addEventListener('click', () => { form.classList.remove('fallback'); });
+}
+
+/* la demande, en clair : sert à l'envoi par le formulaire, par WhatsApp et par e-mail */
+function summary(){
+  const val = id => $(id).value.trim();
+  const lines = [
+    t('ct.s1') + ' : ' + [...needs].map(k => t('need.' + k)).join(', '),
+    t('ct.date') + ' : ' + ($('#f-flex').checked ? t('ct.flex') : val('#f-date')),
+    t('ct.place') + ' : ' + val('#f-place'),
+    t('ct.name') + ' : ' + val('#f-name'),
+    t('ct.email') + ' : ' + val('#f-mail'),
+  ];
+  if (val('#f-tel')) lines.push(t('ct.tel') + ' : ' + val('#f-tel'));
+  if (val('#f-msg')) lines.push('', val('#f-msg'));
+  return lines.join('\n');
+}
+function fallback(failed){
+  const txt = summary(), wa = lang === 'fr' ? '33679909090' : '447490900900';
+  $('#fb-wa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(txt);
+  $('#fb-mail').href = 'mailto:info@absvipconsulting.com?subject=' + encodeURIComponent('ABS VIP – ' + [...needs].map(k => t('need.' + k)).join(', ')) + '&body=' + encodeURIComponent(txt);
+  $('#fb-p').textContent = t(failed ? 'ct.fbErr' : 'ct.fbP');
+  form.classList.add('fallback');
+  $('.fb', form).scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+}
+/* clé Web3Forms (dans la page de contact) : la demande part par e-mail ; sans clé ou en cas de panne, WhatsApp / e-mail pré-remplis */
+async function sendRequest(){
+  const key = (document.querySelector('meta[name="abs-form"]') || {}).content;
+  if (!key){ fallback(false); return; }
+  const btn = $('.send', form), label = btn.textContent;
+  btn.disabled = true; btn.textContent = t('ct.sending');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({access_key:key, subject:'ABS VIP – ' + [...needs].map(k => I18N.en['need.' + k] || k).join(', '), from_name:'absvipconsulting.com',
+        name:$('#f-name').value.trim(), email:$('#f-mail').value.trim(), replyto:$('#f-mail').value.trim(), message:summary(), language:lang, page:location.pathname})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error('send');
     form.classList.add('sent');
     $('.ok', form).scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
-  });
-  $('#again').addEventListener('click', () => { form.reset(); needs = new Set(); presetMsg = ''; needChips(); $('#f-date').disabled = false; form.classList.remove('sent'); });
+  } catch(e){ fallback(true); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+if (form){
+  $('#again').addEventListener('click', () => { form.reset(); needs = new Set(); presetMsg = ''; needChips(); $('#f-date').disabled = false; form.classList.remove('sent', 'fallback'); });
 }
 
 /* ---------- Apparitions au défilement ---------- */

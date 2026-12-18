@@ -33,12 +33,12 @@ def path(page, lang, svc=None):
 # ---------- titres et descriptions (Google, partages) ----------
 META = {
  'accueil': {
-  'en': ('ABS VIP Consulting | Luxury Concierge & Lifestyle Management, Manchester',
-         'Exclusive lifestyle management and worldwide private assistance from Manchester: private jets, chauffeurs, hotels, travel, close protection and VIP access in London, Paris, Dubai and Miami.'),
-  'fr': ('ABS VIP Consulting | Conciergerie de luxe et lifestyle management',
-         'Conciergerie de luxe basée à Manchester : jets privés, chauffeurs, hôtels, voyages sur mesure, protection rapprochée et accès VIP à Londres, Paris, Dubaï, Miami et dans le monde entier.'),
-  'ar': ('ABS VIP Consulting | خدمات كونسيرج فاخرة وإدارة نمط الحياة في مانشستر',
-         'إدارة حصرية لنمط الحياة ومساعدة خاصة حول العالم انطلاقًا من مانشستر: طائرات خاصة، سائقون، فنادق، رحلات، حماية شخصية ودخول لكبار الشخصيات في لندن وباريس ودبي وميامي.'),
+  'en': ('Luxury Concierge in Manchester | ABS VIP Consulting',
+         'Manchester-based private concierge for footballers, families and executives. Arrange travel, chauffeurs and VIP hospitality with one dedicated contact.'),
+  'fr': ('Conciergerie de luxe à Manchester | ABS VIP Consulting',
+         'Conciergerie privée basée à Manchester pour footballeurs, familles et dirigeants : voyages, chauffeurs et hospitalités VIP avec un seul interlocuteur dédié.'),
+  'ar': ('كونسيرج فاخر في مانشستر | ABS VIP Consulting',
+         'كونسيرج خاص مقره مانشستر للاعبي كرة القدم والعائلات ورجال الأعمال: السفر والسائقون وضيافة كبار الشخصيات مع منسّق واحد مخصص لكم.'),
  },
  'services': {
   'en': ('Concierge Services: Private Jets, Chauffeurs, Hotels, Protection | ABS VIP',
@@ -239,3 +239,121 @@ UI = {
  'bl.read':   {'en': 'Read the article', 'fr': 'Lire l’article', 'ar': 'اقرأوا المقال'},
  'bl.related':{'en': 'From the Journal', 'fr': 'Dans le Journal', 'ar': 'من المجلة'},
 }
+
+# ---------- description des photos (lue par Google et les lecteurs d'écran) ----------
+ALT = {
+ 'jet':        {'en': 'Private jet ready for boarding at sunset, private jet charter by ABS VIP Consulting',
+                'fr': 'Jet privé prêt à l’embarquement au coucher du soleil, location de jet privé par ABS VIP Consulting',
+                'ar': 'طائرة خاصة جاهزة للصعود عند الغروب، استئجار طائرات خاصة مع ABS VIP Consulting'},
+ 'chauffeur':  {'en': 'Rear cabin of a chauffeur-driven luxury car at night, private chauffeur service',
+                'fr': 'Habitacle arrière d’une voiture de luxe avec chauffeur, de nuit',
+                'ar': 'المقصورة الخلفية لسيارة فاخرة بسائق خاص ليلًا'},
+ 'hotels':     {'en': 'Luxury private villa terrace with infinity pool overlooking the sea at night',
+                'fr': 'Terrasse d’une villa privée de luxe avec piscine à débordement face à la mer, de nuit',
+                'ar': 'شرفة فيلا خاصة فاخرة مع مسبح لا متناهٍ مطل على البحر ليلًا'},
+ 'voyages':    {'en': 'Dinner table on the deck of a luxury yacht at sunset, bespoke yacht holiday',
+                'fr': 'Table dressée sur le pont d’un yacht de luxe au coucher du soleil',
+                'ar': 'طاولة عشاء على سطح يخت فاخر عند الغروب'},
+ 'protection': {'en': 'Close protection officer waiting by a car outside a luxury hotel',
+                'fr': 'Agent de protection rapprochée attendant près d’une voiture devant un hôtel de luxe',
+                'ar': 'عنصر حماية شخصية ينتظر قرب سيارة أمام فندق فاخر'},
+ 'vip':        {'en': 'Football stadium at night seen from a private VIP hospitality box',
+                'fr': 'Stade de football de nuit vu depuis une loge VIP',
+                'ar': 'ملعب كرة قدم ليلًا من مقصورة كبار الشخصيات'},
+}
+
+# ---------- formulaire de contact ----------
+# Clé Web3Forms (gratuite, sur web3forms.com, avec l'adresse qui doit recevoir les demandes).
+# Vide : le formulaire propose d'envoyer la demande par WhatsApp ou par e-mail, déjà rédigée.
+FORM_KEY = ''
+
+# ---------- « À Manchester » : détail local de chaque service (avant le premier bouton) ----------
+MANC_T = {'en': 'In Manchester', 'fr': 'À Manchester', 'ar': 'في مانشستر'}
+MANC = {
+ 'jet': {
+  'en': 'Most of our private flights leave from Manchester Airport, a short drive from Cheshire and the city centre. Tell us the route, the date, the number of passengers and the luggage: we compare suitable aircraft and come back with a clear proposal showing the aircraft, the flight time, any positioning and the airport fees. A chauffeur takes you to the airport at the right time and another meets you on arrival.',
+  'fr': 'La plupart de nos vols privés partent de l’aéroport de Manchester, à quelques minutes du Cheshire et du centre-ville. Indiquez-nous le trajet, la date, le nombre de passagers et les bagages : nous comparons les appareils adaptés et revenons vers vous avec une proposition claire, qui détaille l’appareil, le temps de vol, l’éventuel positionnement et les frais d’aéroport. Un chauffeur vous conduit à l’aéroport au bon moment et un autre vous attend à l’arrivée.',
+  'ar': 'تنطلق معظم رحلاتنا الخاصة من مطار مانشستر، على بعد مسافة قصيرة بالسيارة من تشيشير ووسط المدينة. أخبرونا بالمسار والتاريخ وعدد الركاب والأمتعة: نقارن الطائرات المناسبة ونعود إليكم بعرض واضح يبيّن الطائرة ومدة الرحلة وكلفة نقل الطائرة إن وُجدت ورسوم المطار. يوصلكم سائق إلى المطار في الوقت المناسب ويستقبلكم آخر عند الوصول.'},
+ 'chauffeur': {
+  'en': 'At Manchester Airport, your chauffeur follows your flight and waits for you in the arrivals hall, or at the private aviation terminal if you fly privately. If the flight is delayed, the pick-up time moves with it: you have nothing to rearrange. The same driver can then stay with you for the day, between the training ground, meetings, school runs, shopping and dinner in town.',
+  'fr': 'À l’aéroport de Manchester, votre chauffeur suit votre vol et vous attend dans le hall des arrivées, ou au terminal d’aviation privée si vous voyagez en jet. Si le vol a du retard, l’heure de prise en charge suit : vous n’avez rien à réorganiser. Le même chauffeur peut ensuite rester avec vous toute la journée, entre le centre d’entraînement, vos rendez-vous, l’école des enfants, le shopping et le dîner en ville.',
+  'ar': 'في مطار مانشستر، يتابع سائقكم رحلتكم وينتظركم في صالة الوصول، أو في صالة الطيران الخاص إذا كنتم على متن طائرة خاصة. إذا تأخرت الرحلة يتغير موعد الاستقبال معها: لا شيء عليكم إعادة ترتيبه. ويمكن للسائق نفسه أن يبقى معكم طوال اليوم، بين مركز التدريب والاجتماعات والمدرسة والتسوق والعشاء في المدينة.'},
+ 'hotels': {
+  'en': 'For families arriving in Manchester, we often start with a serviced apartment or a long-stay suite while you look for a permanent home: privacy, secure parking, space for the children and services on site such as housekeeping or a gym. For shorter visits, we choose the right hotel in the city centre or a quieter country house hotel in Cheshire.',
+  'fr': 'Pour les familles qui arrivent à Manchester, nous commençons souvent par un appartement avec services ou une suite en long séjour, le temps de trouver un logement définitif : intimité, parking sécurisé, de la place pour les enfants et des services sur place comme le ménage ou une salle de sport. Pour un séjour plus court, nous choisissons le bon hôtel en centre-ville ou un manoir plus calme dans le Cheshire.',
+  'ar': 'للعائلات التي تصل إلى مانشستر، نبدأ غالبًا بشقة فندقية أو جناح للإقامة الطويلة ريثما تجدون منزلًا دائمًا: خصوصية، موقف سيارات آمن، مساحة للأطفال وخدمات في المكان مثل التنظيف أو النادي الرياضي. وللزيارات القصيرة، نختار الفندق المناسب في وسط المدينة أو فندقًا ريفيًا أهدأ في تشيشير.'},
+ 'voyages': {
+  'en': 'Many of our clients travel during the winter break or the summer off-season, often at short notice once the fixture list is confirmed. A typical trip leaves Manchester on a private or scheduled flight to Dubai, the Maldives or the Caribbean, with transfers, villa or hotel, restaurants and activities arranged before you land, and a return timed around the first training session.',
+  'fr': 'Beaucoup de nos clients partent pendant la trêve hivernale ou l’intersaison d’été, souvent au dernier moment, une fois le calendrier des matchs connu. Un voyage type part de Manchester en jet privé ou en vol régulier vers Dubaï, les Maldives ou les Caraïbes, avec transferts, villa ou hôtel, restaurants et activités réservés avant l’atterrissage, et un retour calé sur la reprise de l’entraînement.',
+  'ar': 'يسافر كثير من عملائنا خلال العطلة الشتوية أو فترة ما بين المواسم في الصيف، وغالبًا في اللحظة الأخيرة بعد تأكيد جدول المباريات. تنطلق الرحلة النموذجية من مانشستر على طائرة خاصة أو رحلة منتظمة إلى دبي أو جزر المالديف أو الكاريبي، مع التنقلات والفيلا أو الفندق والمطاعم والأنشطة المحجوزة قبل الهبوط، وعودة مضبوطة على موعد استئناف التدريب.'},
+ 'protection': {
+  'en': 'For an arrival in Manchester, a signing, a public appearance or a busy matchday, we plan protection with licensed partners: who meets you at the airport, which entrance you use, where the car waits and who is responsible for each step. You keep a single contact, your coordinator, while licensed officers handle security on the ground.',
+  'fr': 'Pour une arrivée à Manchester, une signature, une apparition publique ou un jour de match chargé, nous organisons la protection avec des partenaires agréés : qui vous accueille à l’aéroport, par quelle entrée vous passez, où attend la voiture et qui est responsable de chaque étape. Vous gardez un seul interlocuteur, votre coordinateur, tandis que des agents agréés assurent la sécurité sur le terrain.',
+  'ar': 'عند الوصول إلى مانشستر أو توقيع عقد أو ظهور عام أو يوم مباراة مزدحم، ننظم الحماية مع شركاء مرخّصين: من يستقبلكم في المطار، وأي مدخل تستخدمون، وأين تنتظر السيارة، ومن المسؤول عن كل خطوة. يبقى لكم محاور واحد هو منسّقكم، بينما يتولى عناصر مرخّصون الأمن على الأرض.'},
+ 'vip': {
+  'en': 'In Manchester, we arrange official hospitality for football at the city’s major stadiums, as well as concerts and big fight nights. Depending on the package, it can include a private box or a lounge, dining, premium seats and parking. We add the chauffeur and, after the event, the journey home, so that you never wait in the crowd.',
+  'fr': 'À Manchester, nous organisons les hospitalités officielles dans les grands stades de football de la ville, ainsi que pour les concerts et les grandes soirées de boxe. Selon la formule, elles peuvent inclure une loge privée ou un salon, le repas, des places premium et le parking. Nous ajoutons le chauffeur et, après l’événement, le retour, pour que vous n’attendiez jamais dans la foule.',
+  'ar': 'في مانشستر، ننظم الضيافة الرسمية في ملاعب كرة القدم الكبرى في المدينة، وكذلك الحفلات الموسيقية وأمسيات الملاكمة الكبرى. وبحسب الباقة، قد تشمل مقصورة خاصة أو صالة وعشاء ومقاعد مميزة وموقف سيارات. ونضيف السائق، وبعد الفعالية رحلة العودة، كي لا تنتظروا أبدًا وسط الحشود.'},
+}
+
+# ---------- page « installation des footballeurs à Manchester » (7e service) ----------
+RELO = {
+ 'title': {'en': 'Footballer relocation to Manchester', 'fr': 'Installation des footballeurs à Manchester', 'ar': 'انتقال لاعبي كرة القدم إلى مانشستر'},
+ 'short': {'en': 'Your arrival in Manchester, organised around your training schedule.', 'fr': 'Votre arrivée à Manchester, organisée autour de vos entraînements.', 'ar': 'وصولكم إلى مانشستر، منظَّم حول مواعيد تدريباتكم.'},
+ 'long': {
+  'en': ['Moving to Manchester for a new club? Tell us when you arrive, who is travelling and what your family needs in the first week. Your coordinator can arrange temporary accommodation, airport transfers, property viewings and school visits around your training schedule.',
+         'One coordinator, speaking English or French, follows your family from the first night to the day you move into your new home, and stays available afterwards for everything else.'],
+  'fr': ['Vous rejoignez un club à Manchester ? Dites-nous quand vous arrivez, qui voyage avec vous et ce dont votre famille a besoin la première semaine. Votre coordinateur organise le logement temporaire, les transferts depuis l’aéroport, les visites de maisons et d’écoles, autour de vos entraînements.',
+         'Un seul coordinateur, francophone ou anglophone, accompagne votre famille de la première nuit jusqu’à l’emménagement dans votre nouvelle maison, et reste disponible ensuite pour tout le reste.'],
+  'ar': ['هل تنتقلون إلى مانشستر للانضمام إلى نادٍ جديد؟ أخبرونا بموعد وصولكم ومن يرافقكم وما تحتاجه عائلتكم في الأسبوع الأول. ينظم منسّقكم السكن المؤقت والتنقل من المطار وزيارات المنازل والمدارس حول مواعيد تدريباتكم.',
+         'منسّق واحد، يتحدث الإنجليزية أو الفرنسية، يرافق عائلتكم من الليلة الأولى حتى الانتقال إلى منزلكم الجديد، ويبقى متاحًا بعد ذلك لكل ما تحتاجونه.'],
+ },
+ 'ticks': {
+  'en': ['Temporary accommodation: serviced apartment, long-stay suite or rental', 'Airport arrival, chauffeur and cars for the first weeks',
+         'Property search and viewings in Manchester and Cheshire, around training', 'School visits, childcare and family appointments',
+         'Moving day, household staff and a security review of the new home'],
+  'fr': ['Logement temporaire : appartement avec services, suite en long séjour ou location', 'Accueil à l’aéroport, chauffeur et voitures les premières semaines',
+         'Recherche et visites de maisons à Manchester et dans le Cheshire, autour des entraînements', 'Visites d’écoles, garde d’enfants et rendez-vous de la famille',
+         'Jour du déménagement, personnel de maison et audit de sécurité du nouveau logement'],
+  'ar': ['سكن مؤقت: شقة فندقية أو جناح للإقامة الطويلة أو إيجار', 'الاستقبال في المطار والسائق والسيارات في الأسابيع الأولى',
+         'البحث عن منزل وزيارته في مانشستر وتشيشير حول مواعيد التدريب', 'زيارات المدارس ورعاية الأطفال ومواعيد العائلة',
+         'يوم الانتقال وطاقم المنزل ومراجعة أمن المنزل الجديد'],
+ },
+ 'steps_t': {'en': 'How your move is organised', 'fr': 'Comment s’organise votre installation', 'ar': 'كيف ننظم انتقالكم'},
+ 'steps': {
+  'en': [('Before you arrive', 'You share your dates, your family and your priorities. We prepare the temporary home, the airport arrival and the first days.'),
+         ('The first week', 'Your chauffeur meets you at the airport. We help with the essentials: phone, first appointments and the places you will need nearby.'),
+         ('Finding your home', 'We shortlist properties, arrange viewings around training and accompany you or your family to each one.'),
+         ('Family life', 'School visits, childcare, doctors and the first family outings, so that everyone settles in, not only the player.'),
+         ('Moving in', 'Moving day, household staff if you need them, and a security review of the new home.')],
+  'fr': [('Avant votre arrivée', 'Vous nous indiquez vos dates, votre famille et vos priorités. Nous préparons le logement temporaire, l’arrivée à l’aéroport et les premiers jours.'),
+         ('La première semaine', 'Votre chauffeur vous accueille à l’aéroport. Nous vous aidons pour l’essentiel : téléphone, premiers rendez-vous et adresses utiles à proximité.'),
+         ('Trouver votre maison', 'Nous sélectionnons des biens, organisons les visites autour des entraînements et vous accompagnons, vous ou votre famille, à chacune.'),
+         ('La vie de famille', 'Visites d’écoles, garde d’enfants, médecins et premières sorties en famille, pour que chacun s’installe, pas seulement le joueur.'),
+         ('L’emménagement', 'Le jour du déménagement, le personnel de maison si vous en avez besoin, et un audit de sécurité du nouveau logement.')],
+  'ar': [('قبل وصولكم', 'تخبروننا بمواعيدكم وعائلتكم وأولوياتكم. نجهّز السكن المؤقت والاستقبال في المطار والأيام الأولى.'),
+         ('الأسبوع الأول', 'يستقبلكم سائقكم في المطار. نساعدكم في الأساسيات: الهاتف والمواعيد الأولى والأماكن التي تحتاجونها بالقرب منكم.'),
+         ('العثور على منزلكم', 'نختار العقارات وننظم الزيارات حول مواعيد التدريب ونرافقكم أو نرافق عائلتكم في كل زيارة.'),
+         ('حياة العائلة', 'زيارات المدارس ورعاية الأطفال والأطباء وأولى النزهات العائلية، كي يستقر الجميع وليس اللاعب وحده.'),
+         ('الانتقال إلى المنزل', 'يوم الانتقال، وطاقم المنزل إن احتجتم إليه، ومراجعة أمن المنزل الجديد.')],
+ },
+ 'terms_t': {'en': 'Timing and fees', 'fr': 'Délais et tarifs', 'ar': 'المواعيد والتكلفة'},
+ 'terms': {
+  'en': 'Contact us as soon as the transfer is confirmed: the earlier we know, the more choice there is for temporary homes and school places. Each relocation is quoted after a first conversation, based on your dates and needs, before any commitment. Once you are settled, it can continue with a membership for ongoing support.',
+  'fr': 'Contactez-nous dès que le transfert est confirmé : plus tôt nous le savons, plus le choix est large pour le logement temporaire et les places en école. Chaque installation fait l’objet d’un devis après un premier échange, selon vos dates et vos besoins, avant tout engagement. Une fois installé, l’accompagnement peut se poursuivre avec une adhésion.',
+  'ar': 'تواصلوا معنا بمجرد تأكيد الانتقال: كلما عرفنا مبكرًا اتسع الخيار في السكن المؤقت والمقاعد المدرسية. لكل انتقال عرض سعر بعد محادثة أولى، بحسب مواعيدكم واحتياجاتكم، قبل أي التزام. وبعد استقراركم، يمكن أن تستمر المرافقة من خلال العضوية.'},
+ 'cta': {'en': 'Plan my move to Manchester', 'fr': 'Préparer mon arrivée à Manchester', 'ar': 'خطّطوا لانتقالي إلى مانشستر'},
+ 'member': {'en': 'Discover the memberships', 'fr': 'Découvrir les adhésions', 'ar': 'اكتشفوا العضويات'},
+}
+META['relocation'] = {
+ 'en': ('Footballer Relocation to Manchester | ABS VIP Consulting',
+        'Moving to Manchester for a new club? Temporary home, airport arrival, property viewings, schools and security, organised around your training schedule.'),
+ 'fr': ('Installation des footballeurs à Manchester | ABS VIP Consulting',
+        'Vous rejoignez un club à Manchester ? Logement temporaire, arrivée à l’aéroport, visites de maisons, écoles et sécurité, organisés autour de vos entraînements.'),
+ 'ar': ('انتقال لاعبي كرة القدم إلى مانشستر | ABS VIP Consulting',
+        'تنتقلون إلى مانشستر للانضمام إلى نادٍ جديد؟ سكن مؤقت، استقبال في المطار، زيارة منازل، مدارس وأمن، كل ذلك حول مواعيد تدريباتكم.'),
+}
+ALT['relocation'] = {'en': 'Private office overlooking Manchester townhouses at night, planning a footballer’s relocation',
+                     'fr': 'Bureau privé donnant sur des maisons de ville de Manchester, de nuit',
+                     'ar': 'مكتب خاص يطل على منازل في مانشستر ليلًا'}
+SERVICES.append({'k': 'relocation', 'img': 'bureau', 'need': 'move', 'slug': {'en': 'footballer-relocation', 'fr': 'installation-footballeurs', 'ar': 'footballer-relocation'}})

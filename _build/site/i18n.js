@@ -68,3 +68,15 @@ Object.assign(I18N.ar, {"ph.uk": "المملكة المتحدة", "ph.fr": "فر
 Object.assign(I18N.en, {"x.portrait": "Abdoulaye, founder of ABS VIP Consulting, on board a private jet"});
 Object.assign(I18N.fr, {"x.portrait": "Abdoulaye, fondateur d’ABS VIP Consulting, à bord d’un jet privé"});
 Object.assign(I18N.ar, {"x.portrait": "عبدولاي، مؤسس ABS VIP Consulting، على متن طائرة خاصة"});
+/* formulaire : envoi réel ou WhatsApp / e-mail pré-remplis */
+Object.assign(I18N.en, {"ct.sending":"Sending…","ct.fbT":"Your request is ready","ct.fbP":"Send it to us in one tap, by WhatsApp or email: all the details are already written. A coordinator replies to you personally.","ct.fbErr":"The form could not be sent just now. Send your request in one tap, by WhatsApp or email: all the details are already written.","ct.fbWa":"Send by WhatsApp","ct.fbMail":"Send by email","ct.fbBack":"Edit my request"});
+Object.assign(I18N.fr, {"ct.sending":"Envoi…","ct.fbT":"Votre demande est prête","ct.fbP":"Envoyez-la-nous en un geste, par WhatsApp ou par e-mail : tous les détails sont déjà rédigés. Un coordinateur vous répond personnellement.","ct.fbErr":"Le formulaire n’a pas pu être envoyé pour le moment. Envoyez votre demande en un geste, par WhatsApp ou par e-mail : tous les détails sont déjà rédigés.","ct.fbWa":"Envoyer par WhatsApp","ct.fbMail":"Envoyer par e-mail","ct.fbBack":"Modifier ma demande"});
+Object.assign(I18N.ar, {"ct.sending":"جارٍ الإرسال…","ct.fbT":"طلبكم جاهز","ct.fbP":"أرسلوه إلينا بلمسة واحدة عبر واتساب أو البريد الإلكتروني: كل التفاصيل مكتوبة مسبقًا. يرد عليكم منسّق شخصيًا.","ct.fbErr":"تعذّر إرسال النموذج حاليًا. أرسلوا طلبكم بلمسة واحدة عبر واتساب أو البريد الإلكتروني: كل التفاصيل مكتوبة مسبقًا.","ct.fbWa":"إرسال عبر واتساب","ct.fbMail":"إرسال بالبريد الإلكتروني","ct.fbBack":"تعديل طلبي"});
+/* accueil : métier et ville visibles (titre principal), lien Journal */
+Object.assign(I18N.en, {"dk.h1a":"Luxury concierge &amp; lifestyle management in Manchester","dk.h1b":"Worldwide private assistance","n.journal":"Journal"});
+Object.assign(I18N.fr, {"dk.h1a":"Conciergerie de luxe et lifestyle management à Manchester","dk.h1b":"Assistance privée dans le monde entier","n.journal":"Journal"});
+Object.assign(I18N.ar, {"dk.h1a":"كونسيرج فاخر وإدارة نمط الحياة في مانشستر","dk.h1b":"مساعدة خاصة حول العالم","n.journal":"المجلة"});
+/* formulaire : installation à Manchester */
+Object.assign(I18N.en, {"need.move":"Relocation"});
+Object.assign(I18N.fr, {"need.move":"Installation"});
+Object.assign(I18N.ar, {"need.move":"الانتقال والاستقرار"});

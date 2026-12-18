@@ -8,3 +8,8 @@ html.i0-on,html.i0-on body{overflow:hidden}
 .i0-medal.shine::after{animation:i0shine 1.4s cubic-bezier(.77,0,.18,1) forwards}
 @keyframes i0shine{to{transform:translateX(120%)}}
 .i0-wm{font:300 clamp(12px,1.2vw,14px)/1 'Jost',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;padding-left:.5em;color:#dcc89b;opacity:0}
+
+.i0-pass{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline-end:20px;z-index:2;background:none;border:1px solid rgba(207,184,140,.45);color:#cfb88c;border-radius:999px;padding:10px 18px;font:600 10.5px/1 'Manrope',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;opacity:0;animation:i0pass .6s ease .6s forwards}
+.i0-pass:hover{background:rgba(207,184,140,.12)}
+html[lang=ar] .i0-pass{letter-spacing:0;font-size:13px}
+@keyframes i0pass{to{opacity:1}}

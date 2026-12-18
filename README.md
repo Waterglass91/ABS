@@ -16,6 +16,9 @@ Chaque page a sa propre adresse, dans chaque langue, avec ses textes écrits dan
 | Adhésion | `/membership/` | `/fr/adhesion/` | `/ar/membership/` |
 | La maison | `/about/` | `/fr/la-maison/` | `/ar/about/` |
 | Contact | `/contact/` | `/fr/contact/` | `/ar/contact/` |
+| Installation des footballeurs | `/services/footballer-relocation/` | `/fr/services/installation-footballeurs/` | `/ar/services/footballer-relocation/` |
+| Confidentialité | `/privacy/` | `/fr/confidentialite/` | `/ar/privacy/` |
+| Mentions légales | `/legal-notice/` | `/fr/mentions-legales/` | `/ar/legal-notice/` |
 | Journal (blog, anglais) | `/journal/` et un dossier par article | | |
 
 Les anciennes adresses en `#` (`#services-jet`, `#maison`…) renvoient vers les nouvelles pages.
@@ -50,11 +53,28 @@ Contact français sur la version française ; contact britannique sur les versio
 
 Créer un fichier dans `_build/journal/` sur le modèle des articles existants (titre, adresse, date, image, services liés), puis relancer le générateur. L'article apparaît dans le Journal, dans le plan du site et sur les pages des services liés.
 
+### Mots-clés du Journal
+
+Chaque article vise une recherche principale (dans le titre Google, le titre de la page, l'introduction, les intertitres et la FAQ) :
+
+| Article | Mot-clé principal | Recherches associées |
+|---|---|---|
+| Private jet charter from Manchester | private jet charter Manchester | private jet hire, private jet cost, empty legs, Manchester to Nice / Ibiza / Dubai |
+| Close protection in London, Paris and Dubai | close protection London | bodyguard London, close protection Dubai / Paris, SIA licence |
+| VIP football hospitality | VIP football hospitality | Premier League / Champions League hospitality, private box, matchday Manchester |
+| What does a lifestyle manager do? | lifestyle manager | luxury concierge service, private concierge, concierge membership UK |
+| Relocating to Manchester as a footballer | footballer relocation Manchester | where footballers live in Manchester, Hale, Alderley Edge, Wilmslow, luxury rentals |
+
+Chaque article se termine par une FAQ (données structurées FAQPage) et renvoie vers les pages services correspondantes.
+
 ## Publication
 
 GitHub Pages publie la racine de la branche `main`. Le fichier `.nojekyll` permet de servir les fichiers directement.
 
 ## Formulaire
+
+**Pour activer l'envoi :** créer une clé gratuite sur web3forms.com avec l'adresse qui doit recevoir les demandes, la coller dans `FORM_KEY` (`_build/content.py`) et relancer le générateur. Sans clé, ou si l'envoi échoue, le formulaire ne prétend jamais avoir envoyé : il propose d'envoyer la demande, déjà rédigée, par WhatsApp ou par e-mail.
+
 
 Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie pas encore de message. Il doit être relié à un service d’envoi ou au back-office pour recevoir les demandes.
 
@@ -64,3 +84,5 @@ Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie p
 - Brochures PDF de présentation (FR et EN) retirées du site : section « Nos brochures » de La maison supprimée, fichiers du dossier documents/ effacés.
 - Nouvelle photo d'Abdoulaye (jet privé) dans La maison : img/abdoulaye-jet.webp, recadrée sur lui en format portrait sur ordinateur, entière sur téléphone.
 - Passage en vraies pages pour le référencement : une adresse par page et par langue (35 pages), une page par service, titres et descriptions Google, plan du site, données structurées, aperçus de partage, et le Journal (blog en anglais, 5 premiers articles à faire valider par Abdoulaye). Le bureau, le zoom, l'intro et le design ne changent pas.
+- Articles du Journal réécrits autour d'un mot-clé chacun (titres, intertitres, FAQ, liens vers les services, 1 050 à 1 450 mots), descriptions des photos pour Google.
+- Recommandations de l'audit SEO du 18/12/2026 : accueil avec titre « Luxury concierge & lifestyle management in Manchester » (3 langues) et titre Google « Luxury Concierge in Manchester », lien Journal dans l'en-tête, intro avec bouton « Passer », langue de l'adresse prioritaire (plus de redirection), paragraphe « À Manchester » sur les 6 services, page « Installation des footballeurs à Manchester » et choix « Installation » dans le formulaire, résumés du Journal traduits (FR/AR), pages Confidentialité et Mentions légales, données Organization au lieu de ProfessionalService, formulaire honnête (envoi réel avec clé Web3Forms, sinon WhatsApp / e-mail pré-remplis).

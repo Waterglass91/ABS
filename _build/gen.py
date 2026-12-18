@@ -63,7 +63,7 @@ def depth(p):
     return 0 if p in ('', './') else p.strip('/').count('/') + 1
 
 ORG = {
-    '@type': 'ProfessionalService', '@id': C.SITE + '/#org', 'name': 'ABS VIP Consulting',
+    '@type': 'Organization', '@id': C.SITE + '/#org', 'name': 'ABS VIP Consulting',
     'url': C.SITE + '/', 'logo': C.SITE + '/img/logo-512.png', 'image': C.SITE + '/img/og/home.jpg',
     'description': 'Exclusive lifestyle management and worldwide private assistance, based in Manchester.',
     'slogan': 'You ask, we orchestrate.', 'email': 'info@absvipconsulting.com',
@@ -72,6 +72,7 @@ ORG = {
                      {'@type': 'ContactPoint', 'telephone': '+33 6 79 90 90 90', 'contactType': 'customer service', 'areaServed': 'FR', 'availableLanguage': ['French', 'English']}],
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Manchester', 'addressCountry': 'GB'},
     'areaServed': ['Manchester', 'London', 'Paris', 'Dubai', 'Miami', 'Worldwide'],
+    'knowsAbout': ['Luxury concierge', 'Lifestyle management', 'Private jet charter', 'Private chauffeur', 'Close protection', 'VIP hospitality', 'Footballer relocation'],
     'founder': {'@type': 'Person', 'name': 'Abdoulaye'},
     'sameAs': SOCIAL,
 }
@@ -101,7 +102,7 @@ def build(page, l, svc=None, custom=None):
     title, desc = (custom['title'], custom['desc']) if custom else C.META[key][l]
     head.title.string = title
     head.find('meta', attrs={'name': 'description'})['content'] = desc
-    alts = None if custom else {x: url(page, x, svc) for x in C.LANGS}
+    alts = custom.get('alts') if custom else {x: url(page, x, svc) for x in C.LANGS}
     # <base> doit précéder tout lien relatif (feuille de style comprise)
     head.find('meta', attrs={'charset': True}).insert_after(BeautifulSoup(f'<base href="{base}">', 'html.parser'))
     extra = [f'<link rel="canonical" href="{absu(p)}">']
@@ -117,6 +118,7 @@ def build(page, l, svc=None, custom=None):
               '<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">',
               '<link rel="apple-touch-icon" href="img/apple-touch-icon.png">', '<meta name="theme-color" content="#0b0907">']
     if l == 'ar': extra.append(f'<link rel="stylesheet" href="{FONTS_AR}">')
+    if page == 'contact' and C.FORM_KEY: extra.append(f'<meta name="abs-form" content="{h(C.FORM_KEY)}">')
     # données structurées
     home_n = tr(l, 'bc.home')
     if custom:
@@ -124,10 +126,10 @@ def build(page, l, svc=None, custom=None):
     elif page == 'accueil':
         ld = [ORG, {'@type': 'WebSite', '@id': C.SITE + '/#site', 'url': C.SITE + '/', 'name': 'ABS VIP Consulting', 'inLanguage': l, 'publisher': {'@id': C.SITE + '/#org'}}]
     elif svc:
-        s_i = MAIN[[s['k'] for s in C.SERVICES].index(svc)][0]
-        ld = [{'@type': 'Service', 'name': SV[l][s_i]['title'], 'description': desc, 'url': absu(p), 'provider': {'@id': C.SITE + '/#org', '@type': 'ProfessionalService', 'name': 'ABS VIP Consulting'},
+        st = stext(l, svc)
+        ld = [{'@type': 'Service', 'name': st['title'], 'description': desc, 'url': absu(p), 'provider': {'@id': C.SITE + '/#org', '@type': 'Organization', 'name': 'ABS VIP Consulting'},
                'areaServed': ORG['areaServed']},
-              crumbs_ld([(home_n, url('accueil', l)), (tr(l, 'm.services'), url('services', l)), (SV[l][s_i]['title'], p)])]
+              crumbs_ld([(home_n, url('accueil', l)), (tr(l, 'm.services'), url('services', l)), (st['title'], p)])]
     else:
         ld = [crumbs_ld([(home_n, url('accueil', l)), (strip(title.split('|')[0]).strip(), p)])]
     extra.append(jsonld(ld))
@@ -138,11 +140,8 @@ def build(page, l, svc=None, custom=None):
             cfg['old'] = {'accueil': './', 'services': url('services', 'en'), 'adhesion': url('adhesion', 'en'), 'maison': url('maison', 'en'),
                           'contact': url('contact', 'en'), 'services-autres': url('services', 'en') + '#services-autres', 'fr': url('accueil', 'fr'), 'ar': url('accueil', 'ar')}
             for s in C.SERVICES: cfg['old']['services-' + s['k']] = url(None, 'en', s['k'])
-        alt_js = json.dumps({x: (base if alts[x] == './' else base + alts[x]) for x in C.LANGS})
-        extra.append('<script>window.ABS=' + json.dumps(cfg) + ';(function(){var d=document.documentElement;'
-                     'try{if(sessionStorage.getItem("absIntro")==="1")d.classList.add("i0-skip");'
-                     'var p=localStorage.getItem("abs-lang"),a=' + alt_js + ',r=document.referrer||"";'
-                     'if(p&&p!=="' + l + '"&&a[p]&&r.indexOf(location.host)<0)location.replace(a[p]);}catch(e){}})();</script>')
+        # la langue de l'adresse prime : aucune redirection selon une préférence enregistrée
+        extra.append('<script>window.ABS=' + json.dumps(cfg) + ';try{if(sessionStorage.getItem("absIntro")==="1")document.documentElement.classList.add("i0-skip")}catch(e){}</script>')
         extra.append('<style>html.i0-skip #i0{display:none}</style>')
     for tag in extra:
         head.append(BeautifulSoup(tag, 'html.parser'))
@@ -175,7 +174,8 @@ def build(page, l, svc=None, custom=None):
     if svc:
         render_service(soup, target, l, svc, endcta)
     if custom:
-        target.clear(); target.append(BeautifulSoup(custom['html'], 'html.parser')); target.append(endcta)
+        target.clear(); target.append(BeautifulSoup(custom['html'], 'html.parser'))
+        if not custom.get('noendcta'): target.append(endcta)
 
     # textes
     for el in soup.find_all(attrs={'data-t': True}):
@@ -202,6 +202,12 @@ def build(page, l, svc=None, custom=None):
     for a in soup.find_all('a', href=True):
         hr = a['href']
         if hr == '#accueil': a['href'] = url('accueil', l)
+        elif hr == '#':   # lien « Politique de confidentialité » de la case de consentement
+            import legal
+            a['href'] = legal.PATHS['privacy'][l]
+        elif hr in ('#privacy', '#legal'):
+            import legal
+            a['href'] = legal.PATHS[hr[1:]][l]
         elif hr == '#contact' or a.has_attr('data-need'):
             q = ''
             if a.has_attr('data-need'):
@@ -236,34 +242,50 @@ def build(page, l, svc=None, custom=None):
     ALL.append((p, alts))
     return p
 
-def img_tag(n, eager=False):
+def img_tag(n, eager=False, alt=''):
     lazy = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="img/{n}.webp" srcset="img/{n}-m.webp 960w, img/{n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="" {lazy}>'
+    return f'<img src="img/{n}.webp" srcset="img/{n}-m.webp 960w, img/{n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="{h(alt)}" {lazy}>'
+
+def stext(l, k):
+    """Titre, accroche et paragraphes d'un service (i18n.js pour les six services, content.py pour l'installation)."""
+    if k == 'relocation':
+        R = C.RELO
+        return {'title': R['title'][l], 'short': R['short'][l], 'long': R['long'][l]}
+    n = [s['k'] for s in C.SERVICES].index(k)
+    return SV[l][MAIN[n][0]]
 
 def render_services(soup, sec, l):
     S_ = SV[l]
     idx = sec.find(id='svc-index'); lst = sec.find(id='svc-list'); oth = sec.find(id='others')
-    idx.append(BeautifulSoup(''.join(f'<a href="{url(None, l, s["k"])}">{h(S_[MAIN[n][0]]["title"])}</a>' for n, s in enumerate(C.SERVICES))
+    idx.append(BeautifulSoup(''.join(f'<a href="{url(None, l, s["k"])}">{h(stext(l, s["k"])["title"])}</a>' for s in C.SERVICES)
                              + f'<a href="{url("services", l)}#services-autres">{h(tr(l, "o.title"))}</a>', 'html.parser'))
     cards = ''
     for n, s in enumerate(C.SERVICES):
-        i = MAIN[n][0]; u = url(None, l, s['k'])
-        cards += f'''<article class="svc" id="services-{s['k']}">
-      <a class="im rv" href="{u}" tabindex="-1" aria-hidden="true">{img_tag(s['img'])}</a>
-      <div class="rv"><span class="n" aria-hidden="true">0{n+1}</span><h2><a href="{u}">{h(S_[i]['title'])}</a></h2><p>{S_[i]['long'][0]}</p>
+        t_ = stext(l, s['k']); u = url(None, l, s['k'])
+        cards += f"""<article class="svc" id="services-{s['k']}">
+      <a class="im rv" href="{u}" tabindex="-1" aria-hidden="true">{img_tag(s['img'], alt=C.ALT[s['k']][l])}</a>
+      <div class="rv"><span class="n" aria-hidden="true">0{n+1}</span><h2><a href="{u}">{h(t_['title'])}</a></h2><p>{t_['long'][0]}</p>
         <div class="ctas"><a class="btn btn-line" href="{u}">{h(tr(l, 'sv.more'))}</a><a class="btn btn-gold" href="#contact" data-need="{s['need']}">{h(tr(l, 'sv.ask'))}</a></div></div>
-    </article>'''
+    </article>"""
     lst.append(BeautifulSoup(cards, 'html.parser'))
     oth.append(BeautifulSoup(''.join(f'<li class="rv"><h3>{h(S_[i]["title"])}</h3><p>{S_[i]["long"][0]}</p><a class="link" href="#contact" data-need="{need}">{h(tr(l, "sv.ask"))}</a></li>' for i, need in OTHER), 'html.parser'))
 
 def render_service(soup, sec, l, k, endcta):
-    S_ = SV[l]; n = [s['k'] for s in C.SERVICES].index(k); s = C.SERVICES[n]; i = MAIN[n][0]
-    sv = S_[i]
+    s = SVC_BY_K[k]; sv = stext(l, k); relo = k == 'relocation'
     sec.clear()
-    others = ''.join(f'<li class="rv"><h3><a href="{url(None, l, o["k"])}">{h(S_[MAIN[m][0]]["title"])}</a></h3><p>{S_[MAIN[m][0]]["short"]}</p><a class="link" href="{url(None, l, o["k"])}">{h(tr(l, "sv.more"))}</a></li>'
-                     for m, o in enumerate(C.SERVICES) if o['k'] != k)
-    ticks = ''.join(f'<li>{h(x)}</li>' for x in C.EXTRA[k][l])
-    sec.append(BeautifulSoup(f'''
+    others = ''.join(f'<li class="rv"><h3><a href="{url(None, l, o["k"])}">{h(stext(l, o["k"])["title"])}</a></h3><p>{stext(l, o["k"])["short"]}</p><a class="link" href="{url(None, l, o["k"])}">{h(tr(l, "sv.more"))}</a></li>'
+                     for o in C.SERVICES if o['k'] != k)
+    ticks = ''.join(f'<li>{h(x)}</li>' for x in (C.RELO['ticks'][l] if relo else C.EXTRA[k][l]))
+    local = '' if relo else f'<h2 class="h3">{h(C.MANC_T[l])}</h2><p>{h(C.MANC[k][l])}</p>'
+    ask = h(C.RELO['cta'][l]) if relo else h(tr(l, 'sv.ask'))
+    member = f'<a class="btn btn-line" href="{url("adhesion", l)}">{h(C.RELO["member"][l])}</a>' if relo else ''
+    steps = ''
+    if relo:
+        steps = f"""<section class="band alt"><div class="wrap"><div class="sh rv"><h2>{h(C.RELO['steps_t'][l])}</h2></div>
+      <ol class="msteps">{''.join(f'<li class="rv"><b>0{i+1}</b><h3>{h(t_)}</h3><p>{h(d_)}</p></li>' for i, (t_, d_) in enumerate(C.RELO['steps'][l]))}</ol>
+      <div class="terms rv"><h3>{h(C.RELO['terms_t'][l])}</h3><p>{h(C.RELO['terms'][l])}</p>
+        <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="move">{ask}</a>{member}</div></div></div></section>"""
+    sec.append(BeautifulSoup(f"""
   <header class="phead">
     <div class="wrap">
       <nav class="crumbs" aria-label="{h(tr(l, 'bc.home'))}"><a href="{url('accueil', l)}">{h(tr(l, 'bc.home'))}</a><span aria-hidden="true">/</span><a href="{url('services', l)}">{h(tr(l, 'm.services'))}</a></nav>
@@ -272,27 +294,30 @@ def render_service(soup, sec, l, k, endcta):
     </div>
   </header>
   <div class="wrap"><article class="svc solo">
-    <div class="im">{img_tag(s['img'], eager=True)}</div>
+    <div class="im">{img_tag(s['img'], eager=True, alt=C.ALT[k][l])}</div>
     <div>{''.join(f'<p>{x}</p>' for x in sv['long'])}
+      {local}
       <h2 class="h3">{h(C.EXTRA_T[l])}</h2>
       <ul class="ticks">{ticks}</ul>
-      <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="{s['need']}">{h(tr(l, 'sv.ask'))}</a><a class="btn btn-line" data-wa href="https://wa.me/447490900900" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="{s['need']}">{ask}</a><a class="btn btn-line" data-wa href="https://wa.me/447490900900" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </article></div>
+  {steps}
   {related(l, k)}
   <section class="band alt">
     <div class="wrap">
       <div class="sh rv"><h2>{h(tr(l, 'sv.others'))}</h2></div>
       <ul class="others">{others}</ul>
     </div>
-  </section>''', 'html.parser'))
+  </section>""", 'html.parser'))
     sec.append(endcta)
 
 def related(l, k):
     posts = [q for q in POSTS if k in q['services']][:3]
     if not posts: return ''
     note = '' if l == 'en' else ' <span class="enl">EN</span>'
-    cards = ''.join(f'<li class="rv"><span class="kicker">{h(q["kicker"])}</span><h3><a href="{q["path"]}" hreflang="en">{h(q["title"])}</a>{note}</h3><p>{h(q["desc"])}</p><a class="link" href="{q["path"]}" hreflang="en">{h(tr(l, "bl.read"))}</a></li>' for q in posts)
+    T = lambda q, f: q.get(f + '_' + l) or q[f]   # résumé traduit si disponible, l'article reste en anglais
+    cards = ''.join(f'<li class="rv"><span class="kicker">{h(T(q, "kicker"))}</span><h3><a href="{q["path"]}" hreflang="en">{h(T(q, "title"))}</a>{note}</h3><p>{h(T(q, "desc"))}</p><a class="link" href="{q["path"]}" hreflang="en">{h(tr(l, "bl.read"))}</a></li>' for q in posts)
     return f'<section class="band"><div class="wrap"><div class="sh rv"><h2>{h(tr(l, "bl.related"))}</h2></div><ul class="others jl">{cards}</ul></div></section>'
 
 def write(p, text):
@@ -315,6 +340,8 @@ def main():
         for s in C.SERVICES:
             build(None, l, s['k'])
     blog.build_all(sys.modules[__name__])
+    import legal
+    legal.build_all(sys.modules[__name__])
     # fichiers communs
     for f in ('style.css', 'i18n.js', 'app.js'):
         shutil.copy(os.path.join(S, f), OUT)
