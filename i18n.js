@@ -64,3 +64,7 @@ Object.assign(I18N.ar, {"wh.kicker": "مقرّنا في مانشستر", "wh.p":
 Object.assign(I18N.fr, {"ph.uk": "Royaume-Uni", "ph.fr": "France"});
 Object.assign(I18N.en, {"ph.uk": "United Kingdom", "ph.fr": "France"});
 Object.assign(I18N.ar, {"ph.uk": "المملكة المتحدة", "ph.fr": "فرنسا"});
+/* portrait : Abdoulaye est aujourd'hui le fondateur et dirigeant */
+Object.assign(I18N.en, {"x.portrait": "Abdoulaye, founder of ABS VIP Consulting, on board a private jet"});
+Object.assign(I18N.fr, {"x.portrait": "Abdoulaye, fondateur d’ABS VIP Consulting, à bord d’un jet privé"});
+Object.assign(I18N.ar, {"x.portrait": "عبدولاي، مؤسس ABS VIP Consulting، على متن طائرة خاصة"});

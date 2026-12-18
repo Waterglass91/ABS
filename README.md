@@ -6,27 +6,49 @@ Site vitrine en français, anglais et arabe, adapté aux téléphones, tablettes
 
 ## Pages
 
-Le site fonctionne en plusieurs pages, sans rechargement (adresse `#accueil`, `#services`, `#adhesion`, `#maison`, `#contact`).
+Chaque page a sa propre adresse, dans chaque langue, avec ses textes écrits dans la page (lisibles par Google) :
 
-- **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le médaillon vient se poser sur la carte, dans l'étui du bureau. Jouée à chaque ouverture.
+| Page | Anglais | Français | Arabe |
+|---|---|---|---|
+| Bureau (accueil) | `/` | `/fr/` | `/ar/` |
+| Services | `/services/` | `/fr/services/` | `/ar/services/` |
+| Un service | `/services/private-jets/`, `chauffeur/`, `hotels/`, `travel/`, `close-protection/`, `vip-events/` | `/fr/services/jets-prives/`, `chauffeur-prive/`, `hotels/`, `voyages/`, `protection-rapprochee/`, `evenements-vip/` | comme l'anglais, sous `/ar/` |
+| Adhésion | `/membership/` | `/fr/adhesion/` | `/ar/membership/` |
+| La maison | `/about/` | `/fr/la-maison/` | `/ar/about/` |
+| Contact | `/contact/` | `/fr/contact/` | `/ar/contact/` |
+| Journal (blog, anglais) | `/journal/` et un dossier par article | | |
+
+Les anciennes adresses en `#` (`#services-jet`, `#maison`…) renvoient vers les nouvelles pages.
+
+- **Intro** : le médaillon ABS apparaît en pivotant sur fond noir, un reflet doré le traverse, « VIP Consulting » s'affiche, puis le médaillon vient se poser sur la carte, dans l'étui du bureau. Jouée à l'ouverture du site (une fois par visite).
 - **Accueil = le bureau** : il remplit toute la fenêtre, sans défilement, et le site s'ouvre toujours dessus. Toute la navigation passe par les objets : passeport (jets), clé (chauffeur), carte-clé (hôtels), carte marine (voyages), oreillette (protection), billets (événements), carte dans l'étui (adhésion), couvercle de l'étui (la maison), carnet (contact). Sur les autres pages, un bouton « Retour au bureau » dans l'en-tête. En haut : « Exclusive lifestyle management · Worldwide private assistance », le slogan et « Discretion | Excellence | Wellness ». En bas à droite, posées sur le bois : « Basés à Manchester » et Manchester · London · Paris · Dubai · Miami. L'image couvre tout l'écran, sans bandeau.
-- **Services** : six services détaillés, puis shopping, art et investissements.
+- **Services** : la liste des six services (chacun a sa page détaillée : texte, « ce que nous organisons », articles du Journal liés, autres services), puis shopping, art et investissements.
+- **Journal** : articles en anglais sur les jets privés, la protection rapprochée, les jours de match VIP, le métier de lifestyle manager et l'installation à Manchester. À faire valider par Abdoulaye.
 - **Adhésion** : trois formules (Access 1 200 £ par an, Signature 249 £ par mois, Black Card 499 £ par mois ; annuel prépayé avec deux mois offerts), comparatif, carte Black Card que l'on fait tourner, privilèges, cercle familial (Black Card). Une formule choisie pré-remplit le formulaire de contact.
 - **La maison** : manifeste, « Basés à Manchester » et les villes (London, Paris, Dubai, Miami), valeurs (Discretion, Excellence, Wellness), pourquoi ABS, fondateur (Abdoulaye), engagements, méthode, partenaires.
-- **Langues** : anglais par défaut, puis français et arabe (sélecteur EN · FR · عربي).
+- **Langues** : anglais par défaut, puis français et arabe. Le sélecteur EN · FR · عربي ouvre la même page dans l'autre langue.
 - **Contact** : formulaire de premier contact (besoin, date et lieu, coordonnées), WhatsApp et téléphone.
 
 Contact français sur la version française ; contact britannique sur les versions anglaise et arabe.
 
+## Référencement (SEO)
+
+- Titre et description propres à chaque page et à chaque langue.
+- Adresse de référence (`canonical`) et liens entre les trois langues (`hreflang`).
+- Aperçus pour WhatsApp, Instagram, Facebook (`og:`), une image par service dans `img/og/`.
+- Données structurées pour Google (entreprise basée à Manchester, services, fil d'Ariane, articles).
+- `sitemap.xml` (plan du site) et `robots.txt`.
+- Adresse définitive prévue : **https://www.absvipconsulting.com** (à changer dans `_build/content.py` si le domaine change).
+
 ## Fichiers
 
-- `index.html` : structure des pages et intro (CSS et script de l'intro intégrés).
-- `style.css` : mise en forme (style palace : titres en EB Garamond, texte en Manrope).
-- `i18n.js` : tous les textes en trois langues.
-- `app.js` : navigation, langues, services, formulaire, carte de membre.
-- `img/bureau-*.webp` : le bureau (paysage pour ordinateur, portrait pour téléphone).
-- `img/cartes*.webp` : les trois cartes de membre (Access, Signature, Black Card).
-- `img/` : photos et éléments graphiques.
+- Les pages sont **générées** : ne pas modifier les `index.html` à la main.
+- `_build/` : le générateur (`gen.py`), les titres et descriptions SEO (`content.py`), le Journal (`blog.py` et les articles en Markdown dans `journal/`), les sources du site (`site/index.src.html`, `style.css`, `i18n.js`, `app.js`, intro).
+- `style.css`, `i18n.js`, `app.js`, `img/` : fichiers communs à toutes les pages.
+
+### Ajouter un article au Journal
+
+Créer un fichier dans `_build/journal/` sur le modèle des articles existants (titre, adresse, date, image, services liés), puis relancer le générateur. L'article apparaît dans le Journal, dans le plan du site et sur les pages des services liés.
 
 ## Publication
 
@@ -36,9 +58,9 @@ GitHub Pages publie la racine de la branche `main`. Le fichier `.nojekyll` perme
 
 Le formulaire vérifie les champs et affiche une confirmation, mais n’envoie pas encore de message. Il doit être relié à un service d’envoi ou au back-office pour recevoir les demandes.
 
-- Retour au bureau fiabilisé : la page remonte en haut avant de bloquer le défilement (iPhone), le bureau est fixé plein écran et se remet à zéro (zoom, voile) à chaque retour ; filet de sécurité si un zoom ne se termine pas.
-- Téléphone couché : plus de bandes noires sur les côtés, étiquettes plus petites et toujours visibles sous l'en-tête.
+
 - Bouton « Retour au bureau » en bas de chaque page (au-dessus du pied de page) : sur iPhone, quand on a fait défiler la page, Safari réduit sa barre et le premier appui en haut de l'écran sert à la rouvrir, ce qui empêchait le bouton de l'en-tête de répondre.
 - Retour au bureau reconstruit : plus aucun verrouillage du défilement (cause de l'écran noir sur iPhone) ; les boutons « Retour au bureau », le logo et le bouton du bas rechargent proprement le site directement sur le bureau, sans rejouer l'intro, en gardant la langue ; le geste retour passe par le chemin rapide avec un contrôle qui recharge une seule fois si le bureau n'est pas bien affiché.
 - Brochures PDF de présentation (FR et EN) retirées du site : section « Nos brochures » de La maison supprimée, fichiers du dossier documents/ effacés.
 - Nouvelle photo d'Abdoulaye (jet privé) dans La maison : img/abdoulaye-jet.webp, recadrée sur lui en format portrait sur ordinateur, entière sur téléphone.
+- Passage en vraies pages pour le référencement : une adresse par page et par langue (35 pages), une page par service, titres et descriptions Google, plan du site, données structurées, aperçus de partage, et le Journal (blog en anglais, 5 premiers articles à faire valider par Abdoulaye). Le bureau, le zoom, l'intro et le design ne changent pas.
