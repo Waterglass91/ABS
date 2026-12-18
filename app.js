@@ -9,158 +9,70 @@ let lang = root.lang || 'en';
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const SLUG = ['jet','chauffeur','hotels','voyages','protection','vip'];
 const NEEDS = ['jet','car','hotel','trip','sec','vip','shop','art','inv','member','other'];
 let needs = new Set();
 let presetMsg = '';
 
-/* ---------- Langue ---------- */
-function applyTexts(){
-  $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (v) el.innerHTML = v; });
-  $$('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split(':'); const v = t(k); if (v) el.setAttribute(a, v.replace(/<[^>]+>/g,'')); });
-  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  document.title = t('meta');
+/* ---------- Langue : chaque langue a ses propres pages ---------- */
+function applyDynamic(){
   /* contact français en français, contact britannique en anglais et en arabe */
   const ph = lang === 'fr' ? {tel:'+33679909090', txt:'+33 6 79 90 90 90', wa:'33679909090'} : {tel:'+447490900900', txt:'+44 7 490 900 900', wa:'447490900900'};
-  if (window.__cardLang) window.__cardLang(lang);
   $$('[data-phone]').forEach(el => { el.href = 'tel:' + ph.tel; el.setAttribute('aria-label', t('ph.call') + ' ' + ph.txt); const s = el.querySelector('span'); if (s) s.textContent = ph.txt; });
   $$('[data-wa]').forEach(el => { el.href = 'https://wa.me/' + ph.wa; });
 }
-function setLang(l){
-  if (!['fr','en','ar'].includes(l)) return;
-  lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
-  try { localStorage.setItem('abs-lang', l); } catch(e){}
-  if (l === 'ar' && !$('#ar-fonts')){
-    const k = document.createElement('link'); k.id = 'ar-fonts'; k.rel = 'stylesheet';
-    k.href = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap'; document.head.appendChild(k);
-  }
-  render();
-}
-$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-
-/* ---------- Services ---------- */
-const srcset = n => `<img src="img/${n}.webp" srcset="img/${n}-m.webp 960w, img/${n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="" loading="lazy" decoding="async">`;
-function services(){
-  const S = SERVICES[lang], U = UI[lang];
-  $('#svc-index').innerHTML = MAIN.map(([i], n) => `<a href="#services-${SLUG[n]}">${esc(S[i].title)}</a>`).join('')
-    + `<a href="#services-autres">${t('o.title')}</a>`;
-  $('#svc-list').innerHTML = MAIN.map(([i, img, need], n) => `
-    <article class="svc" id="services-${SLUG[n]}" data-anchor="services-${SLUG[n]}">
-      <div class="im rv">${srcset(img)}</div>
-      <div class="rv"><span class="n" aria-hidden="true">0${n+1}</span><h2>${esc(S[i].title)}</h2>${S[i].long.map(p => `<p>${p}</p>`).join('')}
-        <div class="ctas"><a class="btn btn-gold" href="#contact" data-need="${need}">${t('sv.ask')}</a></div></div>
-    </article>`).join('');
-  $('#others').innerHTML = OTHER.map(([i, need]) => `<li class="rv"><h3>${esc(S[i].title)}</h3><p>${S[i].long[0]}</p><a class="link" href="#contact" data-need="${need}">${t('sv.ask')}</a></li>`).join('');
-}
+/* changer de langue = ouvrir la même page dans l'autre langue */
+$$('.lang a[hreflang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('abs-lang', a.getAttribute('hreflang')); } catch(e){} }));
 
 /* ---------- Formulaire de premier contact ---------- */
+const form = $('#form');
 function needChips(){
+  if (!$('#needs')) return;
   $('#memnote').hidden = !needs.has('member');
   $('#needs').innerHTML = NEEDS.map(k => `<button type="button" class="chip" data-k="${k}" aria-pressed="${needs.has(k)}">${esc(t('need.' + k))}</button>`).join('');
 }
-$('#needs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k;
-  needs.has(k) ? needs.delete(k) : needs.add(k); b.setAttribute('aria-pressed', String(needs.has(k))); $('#g-need').classList.remove('bad'); $('#memnote').hidden = !needs.has('member'); });
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-need]'); if (!a) return;
-  needs = new Set([a.dataset.need]); presetMsg = '';
-  /* une formule choisie pré-remplit le message, s'il est encore vide */
-  if (a.dataset.tier){ presetMsg = t('tier.msg').replace('{t}', a.dataset.tier); const m = $('#f-msg'); if (m && !m.dataset.touched) m.value = ''; }
-});
-$('#f-msg').addEventListener('input', e => { e.target.dataset.touched = '1'; });
-$('#f-flex').addEventListener('change', e => { $('#f-date').disabled = e.target.checked; if (e.target.checked) $('#g-date').classList.remove('bad'); });
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  const bad = [];
-  const mark = (id, cond) => { $(id).classList.toggle('bad', !cond); if (!cond) bad.push(id); };
-  mark('#g-need', needs.size > 0);
-  mark('#g-date', $('#f-flex').checked || !!$('#f-date').value);
-  mark('#g-place', $('#f-place').value.trim().length > 1);
-  mark('#g-name', $('#f-name').value.trim().length > 1);
-  mark('#g-mail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-mail').value.trim()));
-  mark('#g-consent', $('#f-consent').checked);
-  if (bad.length){ const el = $(bad[0]); el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'}); const f = $('input, button', el); if (f) f.focus({preventScroll:true}); return; }
-  /* prototype : la demande n'est pas encore envoyée à un serveur */
-  $('#form').classList.add('sent');
-  $('.ok', $('#form')).scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
-});
-$('#again').addEventListener('click', () => { $('#form').reset(); needs = new Set(); presetMsg = ''; needChips(); $('#f-date').disabled = false; $('#form').classList.remove('sent'); });
+if (form){
+  /* un service ou une formule choisis ailleurs arrivent par l'adresse : contact/?need=jet&tier=Signature */
+  const q = new URLSearchParams(location.search);
+  if (NEEDS.includes(q.get('need'))) needs = new Set([q.get('need')]);
+  if (q.get('tier')) presetMsg = t('tier.msg').replace('{t}', q.get('tier').replace(/[^\w .-]/g, '').slice(0, 30));
+  if (presetMsg && !$('#f-msg').value) $('#f-msg').value = presetMsg;
+  $('#needs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k;
+    needs.has(k) ? needs.delete(k) : needs.add(k); b.setAttribute('aria-pressed', String(needs.has(k))); $('#g-need').classList.remove('bad'); $('#memnote').hidden = !needs.has('member'); });
+  $('#f-msg').addEventListener('input', e => { e.target.dataset.touched = '1'; });
+  $('#f-flex').addEventListener('change', e => { $('#f-date').disabled = e.target.checked; if (e.target.checked) $('#g-date').classList.remove('bad'); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [];
+    const mark = (id, cond) => { $(id).classList.toggle('bad', !cond); if (!cond) bad.push(id); };
+    mark('#g-need', needs.size > 0);
+    mark('#g-date', $('#f-flex').checked || !!$('#f-date').value);
+    mark('#g-place', $('#f-place').value.trim().length > 1);
+    mark('#g-name', $('#f-name').value.trim().length > 1);
+    mark('#g-mail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-mail').value.trim()));
+    mark('#g-consent', $('#f-consent').checked);
+    if (bad.length){ const el = $(bad[0]); el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'}); const f = $('input, button', el); if (f) f.focus({preventScroll:true}); return; }
+    /* prototype : la demande n'est pas encore envoyée à un serveur */
+    form.classList.add('sent');
+    $('.ok', form).scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+  });
+  $('#again').addEventListener('click', () => { form.reset(); needs = new Set(); presetMsg = ''; needChips(); $('#f-date').disabled = false; form.classList.remove('sent'); });
+}
 
 /* ---------- Apparitions au défilement ---------- */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
 function reveals(scope){ $$('.rv', scope).forEach(el => { if (reduced || !io) el.classList.add('in'); else if (!el.classList.contains('in')) io.observe(el); }); }
 
-/* ---------- Pages ---------- */
-const PAGES = ['accueil','services','adhesion','maison','contact'];
-let current = '';
-let first = true;
-function route(){
-  let h = decodeURIComponent(location.hash.slice(1));
-  /* à l'ouverture du site, on arrive toujours sur le bureau */
-  if (first){ first = false; if (!['fr','en','ar'].includes(h)){ h = 'accueil'; if (location.hash !== '#accueil') history.replaceState(null, '', '#accueil'); } }
-  if (['fr','en','ar'].includes(h)){ setLang(h); h = 'accueil'; history.replaceState(null, '', '#accueil'); }
-  let page = h.split('-')[0]; if (!PAGES.includes(page)) page = 'accueil';
-  if (page !== current){
-    /* on remonte en haut tant que l'ancienne page est encore affichée et libre de défiler */
-    if (page === 'accueil') top0();
-    $$('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
-    current = page;
-    if (page === 'accueil') toDesk(!!current);
-    else root.classList.remove('deskmode');
-    if (!h.includes('-')) scrollTo(0, 0);
-  } else if (!h.includes('-')) scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
-  $$('[data-route]').forEach(a => { if (a.dataset.route === page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  if (h.includes('-')){ const el = document.querySelector(`[data-anchor="${CSS.escape(h)}"]`); if (el) requestAnimationFrame(() => el.scrollIntoView({behavior:'auto'})); }
-  if (page === 'contact'){ needChips(); if (presetMsg && !$('#f-msg').value) $('#f-msg').value = presetMsg; }
-  reveals($(`.page[data-page="${page}"]`));
-  solid();
+/* ---------- Page courante ---------- */
+const current = document.body.dataset.page || 'accueil';
+/* anciens liens en « # » (aperçus partagés avant le passage en vraies pages) */
+if (current === 'accueil' && location.hash.length > 1){
+  const go = (window.ABS && ABS.old || {})[decodeURIComponent(location.hash.slice(1))];
+  if (go) location.replace(go);
 }
-/* ---------- Retour au bureau ----------
-   Le bureau est fixé plein écran et la page n'a plus rien à faire défiler : aucun verrouillage du défilement
-   (c'est lui qui coinçait l'iPhone sur un écran noir). Les boutons « Retour au bureau » rechargent proprement le site
-   directement sur le bureau, sans l'intro ; le geste retour du téléphone passe par le chemin rapide, avec un contrôle. */
-function top0(){ try { scrollTo({top:0, left:0, behavior:'instant'}); } catch(e){ scrollTo(0, 0); } }
-function deskOk(){
-  const d = $('#desk'); if (!d || current !== 'accueil') return true;
-  const r = d.getBoundingClientRect();
-  return r.height > innerHeight * .8 && Math.abs(r.top) < 4 && !(scrollY > 2);
-}
-function hardDesk(){
-  try { sessionStorage.setItem('absDesk', '1'); } catch(e){}
-  try { history.replaceState(null, '', location.pathname + location.search + '#accueil'); } catch(e){}
-  location.reload();
-}
-function goDesk(){
-  let v = document.querySelector('.veil');
-  if (!v){ v = document.createElement('div'); v.className = 'veil'; document.body.appendChild(v); }
-  v.getAnimations && v.getAnimations().forEach(x => x.cancel());
-  v.style.transition = 'opacity .25s ease'; v.style.opacity = '1';
-  setTimeout(hardDesk, 260);
-}
-function toDesk(fromPage){
-  root.classList.add('deskmode'); top0();
-  if (window.__deskReset) window.__deskReset();
-  if (!fromPage) return;
-  /* contrôle : si le bureau n'est pas bien affiché, on recharge une seule fois, proprement */
-  const check = () => {
-    if (current !== 'accueil') return; top0();
-    if (deskOk()) return;
-    let last = 0; try { last = +sessionStorage.getItem('absDeskRetry') || 0; sessionStorage.setItem('absDeskRetry', Date.now()); } catch(e){ return; }
-    if (Date.now() - last > 15000) hardDesk();
-  };
-  setTimeout(check, 450); setTimeout(check, 1200);
-}
-/* tout lien vers le bureau depuis une page intérieure (en-tête, logo, bas de page) */
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href="#accueil"]');
-  if (!a || current === 'accueil' || e.metaKey || e.ctrlKey) return;
-  e.preventDefault(); goDesk();
-}, true);
-addEventListener('hashchange', route);
-/* retour depuis une autre application (WhatsApp, mail…) : jamais de voile ni de zoom figé */
-addEventListener('pageshow', e => { if (e.persisted && current === 'accueil') toDesk(true); });
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); } });
+/* retour arrière du téléphone : la page revient intacte, sans voile ni zoom figé */
+addEventListener('pageshow', e => { if (e.persisted && window.__deskReset) window.__deskReset(true); });
 
-/* ---------- En-tête et menu ---------- */
+/* ---------- En-tête ---------- */
 const hdr = $('#hdr');
 const mbar = $('#mbar');
 function solid(){
@@ -168,14 +80,10 @@ function solid(){
   if (mbar) mbar.classList.toggle('show', current !== 'accueil');
   const bd = $('#backdesk'); if (bd) bd.classList.toggle('show', current !== 'accueil');
 }
-addEventListener('scroll', solid, {passive:true});
 
-/* ---------- Rendu complet (au chargement et à chaque changement de langue) ---------- */
-function render(){ applyTexts(); services(); needChips(); reveals(document); }
-render();
-route();
+applyDynamic(); needChips(); reveals(document); solid();
 
-/* l'intro 3D rend la main ici */
+/* l'intro rend la main ici */
 window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => { hdr.style.transition = 'opacity .9s ease'; hdr.style.opacity = 1; }); };
 /* ---------- Le bureau : chaque objet ouvre un service ---------- */
 (function(){
@@ -196,7 +104,8 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   const MED = {L:[40.86,39.67,3.69,5.07], P:[52.93,47.37,7.27,4.06]};
   /* zone à garder visible (objets et étiquettes), en % de l'image */
   const SAFE = {L:[2,10,97.5,93], P:[6,19,98,89]}, AR = {L:1672/941, P:941/1672};
-  spots.innerHTML = ITEMS.map(it => `<a class="spot" href="${it.href}" data-k="${it.k}"><span class="tag"><i></i><span data-t="dk.${it.k}">${t('dk.' + it.k)}</span></span></a>`).join('');
+  /* les objets sont écrits dans la page (liens lisibles par Google) ; on les relie à leur position sur la photo */
+  const IT = k => ITEMS.find(i => i.k === k) || ITEMS[0];
   const mq = matchMedia('(max-aspect-ratio: 4/5), (max-width: 760px)');
   /* le bureau remplit toute la fenêtre, sans jamais couper un objet */
   /* le bureau couvre toute la fenêtre, comme une photo plein cadre */
@@ -242,7 +151,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
     const P = mq.matches, key = P ? 'P' : 'L';
     desk.classList.toggle('is-p', P);
     $$('.spot', spots).forEach((a, n) => {
-      const [cx, cy, w, h, lx, ly, al] = ITEMS[n][key];
+      const [cx, cy, w, h, lx, ly, al] = IT(a.dataset.k)[key];
       Object.assign(a.style, {left:`${cx - w/2}%`, top:`${cy - h/2}%`, width:`${w}%`, height:`${h}%`});
       const tag = a.firstElementChild;
       tag.style.left = `${(lx - (cx - w/2)) / w * 100}%`; tag.style.top = `${(ly - (cy - h/2)) / h * 100}%`;
@@ -270,7 +179,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
       if (e.metaKey || e.ctrlKey) return;
       e.preventDefault();
       const target = pick(e.clientX, e.clientY) || a;
-      if (reduced){ location.hash = target.getAttribute('href'); return; }
+      if (reduced){ location.href = target.href; return; }
       zoomTo(target);
     });
   });
@@ -289,15 +198,16 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
   let veil, busy = false, guard = 0;
   /* remet le bureau à zéro : zoom annulé, voile retiré, plus aucun clic bloqué */
   function reset(){
-    clearTimeout(guard); busy = false;
+    clearTimeout(guard); busy = false; unlightAll();
     box.getAnimations().forEach(x => x.cancel()); box.style.transformOrigin = '';
     desk.classList.remove('zooming', 'focus'); $$('.spot.on', spots).forEach(x => x.classList.remove('on'));
     if (veil){ veil.getAnimations().forEach(x => x.cancel()); veil.style.opacity = '0'; }
   }
-  window.__deskReset = () => { if (!busy) reset(); };
+  const unlightAll = () => { desk.classList.remove('focus'); $$('.spot.on', spots).forEach(x => x.classList.remove('on')); };
+  window.__deskReset = force => { if (force || !busy) reset(); };
   function zoomTo(a){
     if (busy) return; busy = true;
-    clearTimeout(guard); guard = setTimeout(reset, 2600);   /* filet de sécurité : jamais bloqué plus de 2,6 s */
+    clearTimeout(guard); guard = setTimeout(reset, 8000);   /* filet de sécurité si la page suivante tarde */
     light(a);
     const r = a.getBoundingClientRect(), b = box.getBoundingClientRect(), d = desk.getBoundingClientRect();
     const px = r.left + r.width/2, py = r.top + r.height/2;
@@ -310,13 +220,7 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
     box.animate([{transform:'none'},{transform:`translate(${tx}px,${ty}px) scale(${s})`}], {duration:1000, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'});
     if (!veil){ veil = document.createElement('div'); veil.className = 'veil'; document.body.appendChild(veil); }
     veil.animate([{opacity:0},{opacity:1}], {duration:420, delay:700, easing:'ease-in', fill:'forwards'})
-      .onfinish = () => {
-        location.hash = a.getAttribute('href');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          veil.animate([{opacity:1},{opacity:0}], {duration:520, easing:'ease-out', fill:'forwards'});
-          box.getAnimations().forEach(x => x.cancel()); desk.classList.remove('zooming'); unlight(a); clearTimeout(guard); busy = false;
-        }));
-      };
+      .onfinish = () => { location.href = a.href; };   /* la page du service s'ouvre sous le voile noir */
   }
   desk.addEventListener('touchmove', e => { if (root.classList.contains('deskmode')) e.preventDefault(); }, {passive:false});
   /* après l'intro : les étiquettes apparaissent */

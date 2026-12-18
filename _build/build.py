@@ -1,0 +1,14 @@
+S='/home/claude/v2/site/'
+src=open(S+'index.src.html').read()
+src=src.replace('/*INTROCSS*/',open(S+'intro0.css').read())
+src=src.replace('<!--INTROHTML-->',open(S+'intro0.html').read())
+src=src.replace('<!--INTROSCRIPTS-->','<script>\n'+open(S+'intro0.js').read()+'</script>')
+# CACHE : une empreinte par fichier, pour que les téléphones prennent toujours la dernière version
+import hashlib
+for f in ('style.css','i18n.js','app.js'):
+    hsh=hashlib.sha1(open(S+f,'rb').read()).hexdigest()[:8]
+    src=src.replace(f'"{f}"', f'"{f}?v={hsh}"')
+open(S+'index.html','w').write(src)
+ff='''<style>@font-face{font-family:'EB Garamond';src:url(/node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'EB Garamond';src:url(/node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal}@font-face{font-family:'EB Garamond';src:url(/node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic}@font-face{font-family:'Manrope';src:url(/node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'Manrope';src:url(/node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal}@font-face{font-family:'Manrope';src:url(/node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal}@font-face{font-family:'Jost';src:url(/node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2) format('woff2');font-weight:300;font-style:normal}@font-face{font-family:'Jost';src:url(/node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'Jost';src:url(/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal}@font-face{font-family:'Amiri';src:url(/node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'Amiri';src:url(/node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2) format('woff2');font-weight:700;font-style:normal}@font-face{font-family:'IBM Plex Sans Arabic';src:url(/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}@font-face{font-family:'IBM Plex Sans Arabic';src:url(/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');font-weight:500;font-style:normal}</style>'''
+open(S+'test.html','w').write(src.replace('</head>',ff+'</head>'))
+print('ok',len(src)//1024)
