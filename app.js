@@ -144,7 +144,11 @@ window.__siteIntro = () => { hdr.style.opacity = 0; requestAnimationFrame(() => 
       const off = desk.classList.contains('ready') ? 0 : 8;   /* avant l'apparition, l'étiquette est 8 px plus bas */
       const hb = $('#hdr') ? $('#hdr').getBoundingClientRect().bottom : 64;
       const top = Math.max(d.top + 66, hb + 4), bot = d.bottom - 8, rt = r.top - off, rb = r.bottom - off;
-      tag.style.marginTop = (rt < top ? top - rt : rb > bot ? bot - rb : 0) + 'px';
+      let mt = rt < top ? top - rt : rb > bot ? bot - rb : 0;
+      /* jamais sous la liste des villes (coin bas droit) : l'étiquette remonte au-dessus */
+      const wh = $('.deskwhere', desk), w = wh && wh.offsetParent ? wh.getBoundingClientRect() : null;
+      if (w && r.right > w.left - 6 && r.left < w.right + 6 && rb + mt > w.top - 6) mt = w.top - 6 - rb;
+      tag.style.marginTop = mt + 'px';
     });
   }
   function layout(){
