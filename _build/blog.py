@@ -22,12 +22,19 @@ def load():
             continue
         body = m.group(2).strip()
         words = len(re.findall(r'\w+', body))
+        # questions fréquentes : « ## Frequently asked questions » puis une « ### question » par entrée
+        faq = []
+        fm = re.search(r'^## Frequently asked questions\s*\n(.*?)(?=^## |\Z)', body, re.S | re.M)
+        if fm:
+            for q, a in re.findall(r'^### (.+?)\n(.*?)(?=^### |\Z)', fm.group(1), re.S | re.M):
+                faq.append((q.strip(), re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', ' '.join(a.split()))))
         posts.append({
             'slug': meta['slug'], 'title': meta['title'], 'desc': meta['desc'], 'kicker': meta['kicker'],
             'date': meta['date'], 'image': meta['image'], 'seo': meta.get('seo', meta['title']),
             'services': [x.strip() for x in meta.get('services', '').split(',') if x.strip()],
             'html': markdown.markdown(body, extensions=['extra', 'sane_lists']),
             'minutes': max(3, round(words / 220)), 'path': INDEX + meta['slug'] + '/', 'order': int(meta.get('order', 99)),
+            'alt': meta.get('alt', ''), 'keyword': meta.get('keyword', ''), 'faq': faq,
         })
     posts.sort(key=lambda p: (p['order'], p['slug']))
     return posts
@@ -38,7 +45,7 @@ def nice_date(d):
 def card(p, eager=False):
     lazy = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f'''<li class="jcard rv">
-      <a class="im" href="{p['path']}" tabindex="-1" aria-hidden="true"><img src="img/{p['image']}-m.webp" alt="" {lazy} decoding="async"></a>
+      <a class="im" href="{p['path']}" tabindex="-1" aria-hidden="true"><img src="img/{p['image']}-m.webp" alt="{h(p['alt'])}" {lazy} decoding="async"></a>
       <span class="kicker">{h(p['kicker'])}</span>
       <h2 class="h3"><a href="{p['path']}">{h(p['title'])}</a></h2>
       <p>{h(p['desc'])}</p>
@@ -83,7 +90,7 @@ def build_all(G):
         <p class="meta">ABS VIP Consulting · <time datetime="{p['date']}">{nice_date(p['date'])}</time> · {p['minutes']} min read</p>
       </div>
     </header>
-    <figure class="post-im wrap"><img src="img/{p['image']}.webp" srcset="img/{p['image']}-m.webp 960w, img/{p['image']}.webp 1672w" sizes="(max-width:1100px) 94vw, 1100px" alt="" fetchpriority="high" decoding="async"></figure>
+    <figure class="post-im wrap"><img src="img/{p['image']}.webp" srcset="img/{p['image']}-m.webp 960w, img/{p['image']}.webp 1672w" sizes="(max-width:1100px) 94vw, 1100px" alt="{h(p['alt'])}" fetchpriority="high" decoding="async"></figure>
     <div class="wrap narrow post-b">{p['html']}</div>
     <aside class="wrap narrow post-cta">
       <p class="h3">Planning something similar?</p>
@@ -94,9 +101,10 @@ def build_all(G):
   </article>
   <section class="band alt"><div class="wrap"><div class="sh rv"><h2>More from the Journal</h2></div><ul class="jgrid">{more}</ul></div></section>'''
         G.build(None, 'en', custom={
-            'path': p['path'], 'title': p['seo'] + ' | ABS VIP Consulting', 'desc': p['desc'], 'html': art,
+            'path': p['path'], 'title': p['seo'] + ' | ABS VIP', 'desc': p['desc'], 'html': art,
             'og': f'img/og/{p["image"]}.jpg', 'type': 'article',
             'ld': [{'@type': 'BlogPosting', 'headline': p['title'], 'description': p['desc'], 'datePublished': p['date'], 'dateModified': p['date'],
-                    'inLanguage': 'en', 'image': f'{SITE}/img/og/{p["image"]}.jpg', 'url': SITE + '/' + p['path'],
+                    'inLanguage': 'en', 'image': f'{SITE}/img/og/{p["image"]}.jpg', 'keywords': p['keyword'], 'url': SITE + '/' + p['path'],
                     'mainEntityOfPage': SITE + '/' + p['path'], 'author': org, 'publisher': org},
-                   G.crumbs_ld([('Home', './'), ('The Journal', INDEX), (p['title'], p['path'])])]})
+                   G.crumbs_ld([('Home', './'), ('The Journal', INDEX), (p['title'], p['path'])])]
+                  + ([{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]}] if p['faq'] else [])})

@@ -236,9 +236,9 @@ def build(page, l, svc=None, custom=None):
     ALL.append((p, alts))
     return p
 
-def img_tag(n, eager=False):
+def img_tag(n, eager=False, alt=''):
     lazy = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="img/{n}.webp" srcset="img/{n}-m.webp 960w, img/{n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="" {lazy}>'
+    return f'<img src="img/{n}.webp" srcset="img/{n}-m.webp 960w, img/{n}.webp 1672w" sizes="(max-width:900px) 94vw, 50vw" alt="{h(alt)}" {lazy}>'
 
 def render_services(soup, sec, l):
     S_ = SV[l]
@@ -249,7 +249,7 @@ def render_services(soup, sec, l):
     for n, s in enumerate(C.SERVICES):
         i = MAIN[n][0]; u = url(None, l, s['k'])
         cards += f'''<article class="svc" id="services-{s['k']}">
-      <a class="im rv" href="{u}" tabindex="-1" aria-hidden="true">{img_tag(s['img'])}</a>
+      <a class="im rv" href="{u}" tabindex="-1" aria-hidden="true">{img_tag(s['img'], alt=C.ALT[s['k']][l])}</a>
       <div class="rv"><span class="n" aria-hidden="true">0{n+1}</span><h2><a href="{u}">{h(S_[i]['title'])}</a></h2><p>{S_[i]['long'][0]}</p>
         <div class="ctas"><a class="btn btn-line" href="{u}">{h(tr(l, 'sv.more'))}</a><a class="btn btn-gold" href="#contact" data-need="{s['need']}">{h(tr(l, 'sv.ask'))}</a></div></div>
     </article>'''
@@ -272,7 +272,7 @@ def render_service(soup, sec, l, k, endcta):
     </div>
   </header>
   <div class="wrap"><article class="svc solo">
-    <div class="im">{img_tag(s['img'], eager=True)}</div>
+    <div class="im">{img_tag(s['img'], eager=True, alt=C.ALT[k][l])}</div>
     <div>{''.join(f'<p>{x}</p>' for x in sv['long'])}
       <h2 class="h3">{h(C.EXTRA_T[l])}</h2>
       <ul class="ticks">{ticks}</ul>

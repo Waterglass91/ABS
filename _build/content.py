@@ -239,3 +239,25 @@ UI = {
  'bl.read':   {'en': 'Read the article', 'fr': 'Lire l’article', 'ar': 'اقرأوا المقال'},
  'bl.related':{'en': 'From the Journal', 'fr': 'Dans le Journal', 'ar': 'من المجلة'},
 }
+
+# ---------- description des photos (lue par Google et les lecteurs d'écran) ----------
+ALT = {
+ 'jet':        {'en': 'Private jet ready for boarding at sunset, private jet charter by ABS VIP Consulting',
+                'fr': 'Jet privé prêt à l’embarquement au coucher du soleil, location de jet privé par ABS VIP Consulting',
+                'ar': 'طائرة خاصة جاهزة للصعود عند الغروب، استئجار طائرات خاصة مع ABS VIP Consulting'},
+ 'chauffeur':  {'en': 'Rear cabin of a chauffeur-driven luxury car at night, private chauffeur service',
+                'fr': 'Habitacle arrière d’une voiture de luxe avec chauffeur, de nuit',
+                'ar': 'المقصورة الخلفية لسيارة فاخرة بسائق خاص ليلًا'},
+ 'hotels':     {'en': 'Luxury private villa terrace with infinity pool overlooking the sea at night',
+                'fr': 'Terrasse d’une villa privée de luxe avec piscine à débordement face à la mer, de nuit',
+                'ar': 'شرفة فيلا خاصة فاخرة مع مسبح لا متناهٍ مطل على البحر ليلًا'},
+ 'voyages':    {'en': 'Dinner table on the deck of a luxury yacht at sunset, bespoke yacht holiday',
+                'fr': 'Table dressée sur le pont d’un yacht de luxe au coucher du soleil',
+                'ar': 'طاولة عشاء على سطح يخت فاخر عند الغروب'},
+ 'protection': {'en': 'Close protection officer waiting by a car outside a luxury hotel',
+                'fr': 'Agent de protection rapprochée attendant près d’une voiture devant un hôtel de luxe',
+                'ar': 'عنصر حماية شخصية ينتظر قرب سيارة أمام فندق فاخر'},
+ 'vip':        {'en': 'Football stadium at night seen from a private VIP hospitality box',
+                'fr': 'Stade de football de nuit vu depuis une loge VIP',
+                'ar': 'ملعب كرة قدم ليلًا من مقصورة كبار الشخصيات'},
+}
