@@ -350,6 +350,8 @@ def main():
         shutil.copy(os.path.join(S, 'img', n), os.path.join(OUT, 'img', n))
     sitemap(); robots(); notfound()
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+    # nom de domaine du site (GitHub Pages) : à garder dans chaque mise à jour
+    if not TEST: open(os.path.join(OUT, 'CNAME'), 'w').write(C.SITE.split('://')[1] + '\n')
     if TEST and not os.path.exists(os.path.join(OUT, 'node_modules')):
         os.symlink('/home/claude/src/node_modules', os.path.join(OUT, 'node_modules'))
     print('pages', len(ALL))
