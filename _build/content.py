@@ -265,7 +265,7 @@ ALT = {
 # ---------- formulaire de contact ----------
 # Clé Web3Forms (gratuite, sur web3forms.com, avec l'adresse qui doit recevoir les demandes).
 # Vide : le formulaire propose d'envoyer la demande par WhatsApp ou par e-mail, déjà rédigée.
-FORM_KEY = ''
+FORM_KEY = 'faff9be0-d9e9-422b-8236-8cb13bc99cc8'
 
 # ---------- « À Manchester » : détail local de chaque service (avant le premier bouton) ----------
 MANC_T = {'en': 'In Manchester', 'fr': 'À Manchester', 'ar': 'في مانشستر'}
